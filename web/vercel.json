@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/v1/konsultasi/ask.js": {
+      "maxDuration": 30,
+      "includeFiles": "{api/_data/**,public/content/**,public/data/series.json}"
+    }
+  }
+}

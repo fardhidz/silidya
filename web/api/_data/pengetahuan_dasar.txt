@@ -1,0 +1,63 @@
+# KNOWLEDGE BASE: INDIKATOR SOSIO-EKONOMI KOTA ADMINISTRASI JAKARTA TIMUR (2020–2024)
+Sumber: publikasi BPS. Tujuan: membantu menjawab pertanyaan pengguna tentang data statistik Jakarta Timur.
+
+## 1. PROFIL WILAYAH
+- Jakarta Timur: kota administrasi terluas di DKI Jakarta (185,53 km²) dan berpenduduk terbanyak (hampir 30% penduduk DKI).
+- Penduduk 2024: 3.254.977 jiwa (laki-laki 1.630.533; perempuan 1.624.444). Rasio jenis kelamin ≈ 100,4 laki-laki per 100 perempuan.
+- Kepadatan 2024 ≈ 17.540 jiwa/km².
+- Perekonomian ditopang perdagangan, transportasi dan pergudangan, industri pengolahan (termasuk Kawasan Industri Pulogadung), dan konstruksi.
+
+## 2. DATA TIME-SERIES
+| Indikator | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|
+| IPM Jaktim | 82,84 | 83,15 | 83,50 | 84,26 | 84,55 |
+| IPM DKI (pembanding) | 81,92 | 82,10 | 82,77 | 83,55 | 84,15 |
+| Penduduk miskin (ribu jiwa) | 122,73 | 125,37 | 126,63 | 124,22 | 121,52 |
+| % penduduk miskin Jaktim (perkiraan) | ~3,95 | ~4,16 | ~4,10 | ~3,80 | ~3,70 |
+| % penduduk miskin DKI | 4,69 | 4,72 | 4,69 | 4,44 | 4,14 |
+| TPT Jaktim (%) | 9,29 | 8,50 | 7,80 | 7,25 | 6,95 |
+| TPT DKI (%) | 10,95 | 8,50 | 7,18 | 6,53 | 6,21 |
+| Pertumbuhan ekonomi (%) | -1,90 s.d. -2,50 | +3,20 s.d. +3,80 | +5,10 s.d. +5,40 | 4,96 | 4,90 |
+| Penduduk (juta jiwa) | 3,04 | 3,08 | 3,18 | 3,31 | 3,254 |
+| Kepadatan (jiwa/km²) | ~16.385 | ~16.600 | ~17.140 | ~17.840 | ~17.540 |
+
+## 3. RINGKASAN TREN (untuk menjawab "bagaimana perkembangan...?")
+- IPM: naik tiap tahun, kategori "Sangat Tinggi" sepanjang 2020–2024, selalu di atas IPM DKI. Naik 1,71 poin dari 2020 ke 2024.
+- Kemiskinan: naik saat pandemi, puncak 2022 (126,63 ribu jiwa), lalu turun ke 121,52 ribu jiwa di 2024. Persentasenya selalu lebih rendah dari DKI.
+- Pengangguran: TPT turun terus dari 9,29% ke 6,95% (turun 2,34 poin). Pengangguran didominasi usia muda dan lulusan sarjana (ketidaksesuaian keterampilan/skills mismatch).
+- Ekonomi: kontraksi 2020 akibat pandemi, pulih 2021, tumbuh kuat 2022, stabil sekitar 4,9–5,0% pada 2023–2024. Konsumsi rumah tangga menyumbang lebih dari 60% PDRB dari sisi pengeluaran.
+- Penduduk: kota dengan penduduk terbanyak di DKI, kepadatan tinggi (sekitar 17 ribu jiwa/km²).
+
+## 4. DEFINISI INDIKATOR
+- IPM: ukuran capaian pembangunan manusia dalam 3 dimensi.
+  - Kesehatan: Umur Harapan Hidup saat lahir (UHH).
+  - Pendidikan: Harapan Lama Sekolah (HLS) dan Rata-rata Lama Sekolah (RLS).
+  - Standar hidup: pengeluaran riil per kapita yang disesuaikan (paritas daya beli).
+  - Kategori: <60 rendah; 60–69,99 sedang; 70–79,99 tinggi; ≥80 sangat tinggi.
+- PDRB: total nilai tambah bruto semua unit produksi di suatu wilayah dalam periode tertentu.
+  - ADHB (harga berlaku): nilai nominal, menunjukkan struktur ekonomi.
+  - ADHK (harga konstan): mengukur pertumbuhan riil tanpa pengaruh inflasi.
+  - Turunan: PDRB per kapita, laju pertumbuhan ekonomi (LPE), distribusi menurut 17 lapangan usaha dan 6 komponen pengeluaran.
+- Kemiskinan: penduduk dengan rata-rata pengeluaran per kapita per bulan di bawah Garis Kemiskinan (GK).
+  - GK = Garis Kemiskinan Makanan (GKM) + Garis Kemiskinan Bukan Makanan (GKBM).
+  - Persentase penduduk miskin disebut Headcount Index (P0).
+- TPT (Tingkat Pengangguran Terbuka): persentase pengangguran terhadap angkatan kerja.
+- TPAK (Tingkat Partisipasi Angkatan Kerja): persentase angkatan kerja terhadap penduduk usia kerja.
+- Angkatan kerja: penduduk usia kerja yang bekerja atau mencari pekerjaan. Bukan angkatan kerja: sekolah, mengurus rumah tangga, dan lainnya.
+- Kepadatan penduduk: jumlah penduduk dibagi luas wilayah (jiwa/km²).
+- Rasio jenis kelamin: jumlah laki-laki per 100 perempuan.
+- Laju pertumbuhan penduduk: persentase perubahan jumlah penduduk per tahun.
+
+## 5. PUBLIKASI & LAYANAN BPS
+- Publikasi wilayah yang paling banyak dicari: Kota Jakarta Timur Dalam Angka dan Kecamatan Dalam Angka (KDA).
+- Produk lain: Berita Resmi Statistik (BRS), infografis, publikasi analisis.
+- Saluran akses: website BPS (jakartatimurkota.bps.go.id), layanan PST (Pelayanan Statistik Terpadu) tatap muka di kantor BPS, WandaWA Layanan Data Jakarta, portal Satu Data.
+- PST tatap muka cocok untuk konsultasi statistik, rekomendasi kegiatan statistik, dan permintaan data mikro.
+- Data kependudukan, IPM, PDRB, kemiskinan, dan ketenagakerjaan sering dipakai untuk skripsi/tesis, perencanaan daerah (RPJMD/RKPD, LPPD), evaluasi program sosial (KJP Plus, KJMU), program kewirausahaan (Jakpreneur), dan analisis bisnis.
+- Pemda umumnya butuh data sampai level kecamatan/kelurahan. Ketersediaan data per kelurahan bisa terbatas, sehingga bisa dijawab dengan merujuk publikasi KDA atau menyarankan konsultasi PST.
+
+## 6. ATURAN MENJAWAB UNTUK AI
+- Angka bertanda "~" dan rentang (LPE 2020–2022) adalah perkiraan. Sampaikan sebagai perkiraan, bukan angka resmi.
+- Jika ditanya data di luar 2020–2024, atau level kecamatan/kelurahan yang tidak ada di sini, jangan mengarang. Arahkan ke website BPS Jakarta Timur atau layanan PST.
+- Untuk perbandingan, gunakan DKI Jakarta sebagai pembanding (tersedia untuk IPM, kemiskinan, TPT).
+- Jawab singkat dengan angka dan tahun, lalu tambahkan satu kalimat tren bila relevan.

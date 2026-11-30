@@ -5,7 +5,10 @@ export const MAP_BASE: string = import.meta.env.VITE_MAP_DATA_BASE ?? `${BASE_UR
 export const CONTENT_BASE = `${BASE_URL}content`;
 export const DATA_BASE = `${BASE_URL}data`;
 // Backend FastAPI (proxy Gemini & kontak layanan); override via VITE_API_BASE saat build APK/hosted.
-export const API_BASE: string = import.meta.env.VITE_API_BASE ?? "http://127.0.0.1:8000";
+// Dev: backend lokal. Produksi web (Vercel): "" => fungsi serverless di /api pada domain yang sama.
+// Build APK (mode native) wajib mengisi VITE_API_BASE dengan URL absolut.
+export const API_BASE: string =
+  import.meta.env.VITE_API_BASE ?? (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
 
 export class FetchError extends Error {
   constructor(message: string, readonly status?: number) {

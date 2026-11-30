@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Si Lidya 2.0 — data, tabel, dan peta statistik BPS Kota Jakarta Timur." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <title>Si Lidya 2.0 — BPS Kota Jakarta Timur</title>
+  <style>
+    /* Layar pembuka ringan: tampil sebelum JavaScript siap, mencegah kilat putih. */
+    html,body{margin:0;background:#4f46e5}
+    .boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;
+      background:radial-gradient(560px 300px at 85% -10%,rgba(167,139,250,.4),transparent 60%),linear-gradient(120deg,#4338ca,#4f46e5 46%,#7c3aed);
+      color:#fff;font:600 15px system-ui,sans-serif}
+    .boot i{width:64px;height:64px;border-radius:18px;background:#fff;color:#4f46e5;display:grid;place-items:center;
+      font:800 26px system-ui,sans-serif;font-style:normal;box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.22)}
+    .boot b{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:bs .8s linear infinite}
+    @keyframes bs{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <div id="root"><div class="boot"><i>SL</i><span>Si Lidya 2.0</span><b></b></div></div>
+  <noscript>Aplikasi ini memerlukan JavaScript.</noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

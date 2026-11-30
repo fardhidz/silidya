@@ -1,0 +1,149 @@
+{
+  "diperbarui": "2026-11-06",
+  "catatan": "Angka pada halaman ini adalah angka resmi BPS tingkat kota/provinsi yang dikutip dari sumber bertaut; bukan angka hasil olahan aplikasi ini. Data aplikasi ini bersatuan sub-SLS (geometri).",
+  "topik": [
+    {
+      "id": "penduduk",
+      "nama": "Penduduk",
+      "ringkas": "Data paling sering diminta: jumlah dan komposisi penduduk Kota Jakarta Timur.",
+      "definisi": "BPS menghitung penduduk dengan cara de facto (di mana seseorang berada saat pencacahan) dan de jure (menurut tempat tinggal resmi). Angka proyeksi tiap tahun diturunkan dari hasil Sensus Penduduk 2020 (SP2020).",
+      "kunci": ["penduduk", "jiwa"],
+      "angka": [
+        {
+          "label": "Jumlah penduduk Kota Jakarta Timur",
+          "nilai": "± 3,086 juta jiwa",
+          "rincian": "Laki-laki 1.547.132; perempuan 1.538.878; rasio jenis kelamin 100,54.",
+          "periode": "2025",
+          "sumber": "BPS Kota Jakarta Timur (postingan resmi #SahabatData)",
+          "url": "https://www.instagram.com/p/DL875kDzHg_/"
+        }
+      ],
+      "di_mana": "Bab Kependudukan pada publikasi 'Kota Jakarta Timur Dalam Angka'; rilis proyeksi penduduk BPS Kota Jakarta Timur.",
+      "tautan": [
+        { "label": "Kota Jakarta Timur Dalam Angka 2025", "url": "https://jaktimkota.bps.go.id/id/publication/2025/02/28/89c639077a9b23df16ef39dc/kota-jakarta-timur-dalam-angka-2025.html" },
+        { "label": "SP2020 — BPS", "url": "https://sp2020.bps.go.id/" }
+      ],
+      "aplikasi": [
+        { "label": "Lihat kerangka wilayah (SLS/sub-SLS) di peta", "hash": "peta" },
+        { "label": "Indikator luas per sub-SLS", "hash": "tabel" }
+      ],
+      "tanya": ["Apa itu penduduk de facto dan de jure?", "Apa itu SP2020 long form?", "Apa itu SLS"]
+    },
+    {
+      "id": "kemiskinan",
+      "nama": "Kemiskinan",
+      "ringkas": "Jumlah dan persentase penduduk miskin per kota administrasi di DKI Jakarta.",
+      "definisi": "Penduduk miskin adalah penduduk dengan rata-rata pengeluaran per kapita per bulan di bawah Garis Kemiskinan (GK). GK adalah penjumlahan Garis Kemiskinan Makanan (setara 2.100 kcal per kapita per hari) dan Garis Kemiskinan Bukan Makanan (kebutuhan minimum perumahan, pendidikan, kesehatan, dan transportasi).",
+      "kunci": ["kemiskinan", "miskin"],
+      "angka": [
+        {
+          "label": "Jumlah penduduk miskin Kota Jakarta Timur",
+          "nilai": "697.472 jiwa",
+          "rincian": "Dirilis BPS DKI Jakarta 4 Februari 2025 dalam tabel per kabupaten/kota.",
+          "periode": "2024",
+          "sumber": "BPS Provinsi DKI Jakarta — Tabel Statistik",
+          "url": "https://jakarta.bps.go.id/id/statistics-table/3/UkVkWGJVZFNWakl6VWxKVFQwWjVWeTlSZDNabVFUMDkjMw==/jumlah-dan-persentase-penduduk-miskin-menurut-kabupaten-kota-di-provinsi-dki-jakarta%E2%80%932024.html?year=2024"
+        }
+      ],
+      "di_mana": "Tabel Statistik BPS DKI Jakarta 'Jumlah dan Persentase Penduduk Miskin Menurut Kabupaten/Kota'; bab Kesejahteraan Rakyat pada 'Statistik Kesejahteraan Rakyat Kota Jakarta Timur'.",
+      "tautan": [
+        { "label": "Statistik Kesejahteraan Rakyat Kota Jakarta Timur 2025", "url": "https://jaktimkota.bps.go.id/id/publication/2025/11/28/806a0695cc64bfa057dcb9a4/statistik-kesejahteraan-rakyat-kota-jakarta-timur-2025.html" },
+        { "label": "Berita Resmi Statistik BPS DKI Jakarta", "url": "https://jakarta.bps.go.id/id/pressrelease" }
+      ],
+      "aplikasi": [
+        { "label": "Definisi Garis Kemiskinan di Konsultasi", "hash": "konsultasi" }
+      ],
+      "tanya": ["Apa itu garis kemiskinan?", "Di mana angka kemiskinan per kota administrasi?"]
+    },
+    {
+      "id": "ketenagakerjaan",
+      "nama": "Ketenagakerjaan",
+      "ringkas": "Tingkat Pengangguran Terbuka (TPT) dan pasar kerja; angka resmi tersedia hingga tingkat provinsi dan kota administrasi.",
+      "definisi": "TPT adalah persentase pengangguran terhadap angkatan kerja. Diukur melalui Survei Angkatan Kerja Nasional (SAKERNAS) yang memakai Kerangka Sampel Area (KSA) hasil integrasi blok sensus SP2020 dan tutupan lahan.",
+      "kunci": ["pengangguran", "ketenagakerjaan", "tpt", "angkatan kerja", "bekerja"],
+      "angka": [
+        {
+          "label": "TPT Provinsi DKI Jakarta",
+          "nilai": "5,75%",
+          "rincian": "Turun 0,30 poin dibanding Agustus 2025; dikutip dari pemberitaan yang mengutip BPS DKI Jakarta.",
+          "periode": "Agustus 2026",
+          "sumber": "BPS DKI Jakarta, via beritajakarta.id",
+          "url": "https://m.beritajakarta.id/read/156626/bps-catat-tingkat-pengangguran-jakarta-turun-pada-agustus-2026"
+        }
+      ],
+      "di_mana": "BPS DKI Jakarta merilis ketenagakerjaan per kota administrasi pada Berita Resmi Statistik Agustus setiap tahun; detail Jakarta Timur dibab Ketenagakerjaan 'Kota Jakarta Timur Dalam Angka'.",
+      "tautan": [
+        { "label": "Berita Resmi Statistik BPS DKI Jakarta", "url": "https://jakarta.bps.go.id/id/pressrelease" },
+        { "label": "Kota Jakarta Timur Dalam Angka 2025", "url": "https://jaktimkota.bps.go.id/id/publication/2025/02/28/89c639077a9b23df16ef39dc/kota-jakarta-timur-dalam-angka-2025.html" }
+      ],
+      "aplikasi": [
+        { "label": "Definisi TPT dan KSA di Konsultasi", "hash": "konsultasi" }
+      ],
+      "tanya": ["Apa itu tingkat pengangguran terbuka?", "Apa itu kerangka sampel area?"]
+    },
+    {
+      "id": "inflasi",
+      "nama": "Inflasi",
+      "ringkas": "Perubahan harga konsumsi (IHK) — dirilis bulanan melalui Berita Resmi Statistik.",
+      "definisi": "Inflasi diukur dari Indeks Harga Konsumen (IHK), yaitu rata-rata perubahan harga sekelompok barang dan jasa yang dikonsumsi rumah tangga secara tetap. BPS melaporkan inflasi year-on-year (y-on-y), month-to-month (m-m), dan calendar-to-current (c-t-c).",
+      "kunci": ["inflasi", "harga", "ihk"],
+      "angka": [
+        {
+          "label": "Inflasi y-on-y Provinsi DKI Jakarta",
+          "nilai": "2,16%",
+          "rincian": "Angka resmi pada rilis 1 September 2025.",
+          "periode": "Agustus 2025",
+          "sumber": "BPS Provinsi DKI Jakarta — Berita Resmi Statistik",
+          "url": "https://jakarta.bps.go.id/id/pressrelease/2025/09/01/1229/perkembangan-indeks-harga-konsumen-provinsi-dki-jakarta-agustus-2025.html"
+        }
+      ],
+      "di_mana": "Rilis IHK BPS DKI Jakarta setiap awal bulan; kota IHK untuk DKI Jakarta adalah Jakarta (pooled), bukan per kota administrasi.",
+      "tautan": [
+        { "label": "BRS IHK DKI Jakarta (Agustus 2025)", "url": "https://jakarta.bps.go.id/id/pressrelease/2025/09/01/1229/perkembangan-indeks-harga-konsumen-provinsi-dki-jakarta-agustus-2025.html" }
+      ],
+      "aplikasi": [
+        { "label": "Definisi inflasi IHK di Konsultasi", "hash": "konsultasi" }
+      ],
+      "tanya": ["Apa itu inflasi IHK?"]
+    },
+    {
+      "id": "wilayah",
+      "nama": "Wilayah & Sampel",
+      "ringkas": "Kekuatan aplikasi ini: kerangka wilayah statistik (SLS/sub-SLS) Kota Jakarta Timur yang terverifikasi.",
+      "definisi": "Satuan Lingkungan Setempat (SLS) adalah satuan wilayah terkecil pendataan BPS, umumnya setingkat RT; sub-SLS adalah pecahannya. Kerangka ini dipakai sebagai dasar sampling area (KSA) dan penyajian peta tematik (koreoplas).",
+      "kunci": ["sls", "sub-sls", "blok sensus", "wilayah", "luas", "peta"],
+      "angka": [
+        {
+          "label": "Poligon sub-SLS terpetakan",
+          "nilai": "9.782",
+          "rincian": "Tiap poligon unik (bukan duplikat), dari file resmi 3172_sls_2026.geojson.",
+          "periode": "2025_1",
+          "sumber": "Dataset geometri aplikasi (3172_sls_2026.geojson)"
+        },
+        {
+          "label": "Luas Kota Jakarta Timur",
+          "nilai": "188,0 km²",
+          "rincian": "Penjumlahan luas poligon atribut resmi.",
+          "periode": "2025_1",
+          "sumber": "Dataset geometri aplikasi (3172_sls_2026.geojson)"
+        },
+        {
+          "label": "Kelurahan / Kecamatan",
+          "nilai": "65 / 10",
+          "rincian": "Layer agregasi dibangun ulang dari geojson yang sama.",
+          "periode": "2025_1",
+          "sumber": "Dataset geometri aplikasi"
+        }
+      ],
+      "di_mana": "Seluruh angka wilayah di aplikasi ini dihitung langsung dari dataset geometri dan dapat diverifikasi di halaman Tabel/Peta.",
+      "tautan": [
+        { "label": "Statistik Daerah Kota Jakarta Timur (seri tahunan)", "url": "https://jaktimkota.bps.go.id/id/publication" }
+      ],
+      "aplikasi": [
+        { "label": "Buka Peta Statistik", "hash": "peta" },
+        { "label": "Buka Tabel Statistik", "hash": "tabel" }
+      ],
+      "tanya": ["Apa itu sub-SLS?", "Apa itu koreoplas?", "Apa itu periode data 2025_1?"]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8">
+<title>Peta</title>
+<style>
+  html,body{margin:0;height:100%;font-family:Segoe UI,system-ui,sans-serif;background:#eef2f8}
+  .wrap{display:flex;height:100vh}
+  .stage{position:relative;flex:1;background:#dfe7f1}
+  .stage img{width:100%;height:100%;object-fit:contain}
+  .search{position:absolute;left:16px;top:16px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(16,32,64,.14);padding:10px 16px;font-size:14px;color:#334155;display:flex;align-items:center;gap:8px}
+  .panel{width:340px;background:#fff;padding:20px 22px;box-shadow:-2px 0 12px rgba(16,32,64,.06);font-size:14px;color:#1f2b45}
+  .panel h3{margin:0 0 4px;font-size:15px}
+  .panel .sub{color:#64748b;font-size:12.5px;margin-bottom:14px}
+  .row{display:flex;align-items:center;gap:10px;margin:7px 0}
+  .sw{width:20px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+  .na{margin-top:12px;padding-top:12px;border-top:1px solid #eef2f8;color:#64748b;font-size:12.5px}
+</style>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <div class="search">🔍 Cari SLS, kelurahan… &nbsp;·&nbsp; Semua Kec.</div>
+    <img src="shots/peta_choropleth.svg" alt="Peta choropleth sub-SLS Jakarta Timur">
+  </div>
+  <div class="panel">
+    <h3>Indikator: Luas wilayah (km²)</h3>
+    <div class="sub">Klasifikasi kuantil · 6 kelas · Cakupan 9.782 SLS</div>
+    <div class="row"><span class="sw" style="background:#eef7f4"></span>&lt; 0,004</div>
+    <div class="row"><span class="sw" style="background:#afdad0"></span>0,004 – 0,007</div>
+    <div class="row"><span class="sw" style="background:#63b3b7"></span>0,007 – 0,011</div>
+    <div class="row"><span class="sw" style="background:#3483a7"></span>0,011 – 0,015</div>
+    <div class="row"><span class="sw" style="background:#26518f"></span>0,015 – 0,026</div>
+    <div class="row"><span class="sw" style="background:#14234f"></span>≥ 0,026</div>
+    <div class="na"><span class="sw" style="background:#c3ccd9;display:inline-block;vertical-align:middle;margin-right:6px"></span>Tanpa data / disembunyikan<br><br>
+    Sumber: 3172_sls_2026.geojson (atribut luas resmi) · Periode 2025_1</div>
+  </div>
+</div>
+</body></html>

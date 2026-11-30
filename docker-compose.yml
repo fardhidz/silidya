@@ -1,0 +1,25 @@
+services:
+  db:
+    # PostgreSQL + PostGIS + pgvector. Verifikasi image ini sesuai kebijakan hosting kantor.
+    image: imresamu/postgis-pgvector:16-3.4
+    environment:
+      POSTGRES_USER: sidlya
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-dev-only}
+      POSTGRES_DB: sidlya
+    ports: ["127.0.0.1:5432:5432"]  # hanya localhost; jangan dibuka ke jaringan
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sidlya -d sidlya"]
+      interval: 5s
+      retries: 10
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: ./backend
+    env_file: ./backend/.env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://sidlya:${DB_PASSWORD:-change-me-dev-only}@db:5432/sidlya
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["8000:8000"]
+volumes:
+  pgdata:

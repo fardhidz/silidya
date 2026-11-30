@@ -1,0 +1,19 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>
+<iframe id="f" src="/?w=1#konsultasi"></iframe>
+<script>
+const f = document.getElementById('f');
+f.onload = () => setTimeout(() => {
+  const d = f.contentDocument;
+  const form = d.querySelector('form');
+  const el = form && form.querySelector('input');
+  if (!el) return;
+  const w = f.contentWindow;
+  const setter = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set;
+  setter.call(el, 'Bagaimana tren kemiskinan di Jakarta Timur 2020 sampai 2024?');
+  el.dispatchEvent(new w.Event('input', { bubbles: true }));
+  form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+}, 4000);
+</script>
+</html>

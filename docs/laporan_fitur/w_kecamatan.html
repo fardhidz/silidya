@@ -1,0 +1,12 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>
+<iframe id="f" src="/?w=1#tabel"></iframe>
+<script>
+const f = document.getElementById('f');
+f.onload = () => setTimeout(() => {
+  const t = [...f.contentDocument.querySelectorAll('[role=tab]')].find(x => /Kecamatan/i.test(x.textContent));
+  if (t) t.click();
+}, 4000);
+</script>
+</html>

@@ -1,0 +1,837 @@
+{
+ "generated": "2026-11-30",
+ "indicators": [
+  {
+   "code": "penduduk",
+   "name": "Jumlah Penduduk",
+   "unit": "jiwa",
+   "category": "Kependudukan",
+   "region": "Kota Jakarta Timur",
+   "definition": "Banyaknya penduduk hasil sensus/proyeksi BPS (cara de facto); beberapa tahun awal adalah seri pra-SP2020.",
+   "keywords": "penduduk jiwa orang populasi sensus proyeksi",
+   "series": [
+    {
+     "year": 2015,
+     "value": 2843816.0,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta - Jakarta Dalam Angka 2016 (via PPID Pemprov DKI); baris Jakarta Timur: penduduk 2015, TPT dan TPAK 2013-2015",
+     "source_url": "https://ppid.jakarta.go.id/assets/pdf/BPS-2016.pdf"
+    },
+    {
+     "year": 2018,
+     "value": 2916020.0,
+     "status": "resmi",
+     "source": "BPS Kota Jakarta Timur - Kota Jakarta Timur Dalam Angka 2019 (salinan Kompaspedia): Tabel 3.1.1 proyeksi penduduk 2010/2015/2018; Tabel 2.1.4 dan 3.1.5 registrasi Dukcapil 2018",
+     "source_url": "https://kompaspedia.kompas.id/download/19057"
+    },
+    {
+     "year": 2019,
+     "value": 2937859.0,
+     "status": "sekunder",
+     "source": "Pemprov DKI (statistik.jakarta.go.id) - IPKS 2019, tabel penduduk Jakarta Timur 2019 (PDF tidak dapat dibuka langsung; dibaca dari cuplikan pencarian)",
+     "source_url": "https://statistik.jakarta.go.id/media/2020/01/IPKS-2019-30122019.pdf"
+    },
+    {
+     "year": 2020,
+     "value": 3037139.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 3056300.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 3083883.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 3315114.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 3230417.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    }
+   ]
+  },
+  {
+   "code": "miskin_pct",
+   "name": "Persentase Penduduk Miskin (P0)",
+   "unit": "%",
+   "category": "Kemiskinan",
+   "region": "Kota Jakarta Timur",
+   "definition": "Persentase penduduk dengan pengeluaran per kapita per bulan di bawah Garis Kemiskinan (P0).",
+   "keywords": "kemiskinan miskin persen garis kemiskinan p0",
+   "series": [
+    {
+     "year": 2010,
+     "value": 3.4,
+     "status": "sekunder",
+     "source": "Jurnal JMPD IPB 2017 (mengutip BPS Jaktim)",
+     "source_url": "https://journal.ipb.ac.id/jurnalmpd/article/download/27542/17648/85722"
+    },
+    {
+     "year": 2011,
+     "value": 3.06,
+     "status": "sekunder",
+     "source": "Skripsi UMY (Bab I), Tabel 1.2 Persentase Penduduk Miskin menurut Kab/Kota DKI 2009-2014 (mengutip BPS DKI)",
+     "source_url": "https://etd.umy.ac.id/25603/5/Bab%20I.pdf"
+    },
+    {
+     "year": 2012,
+     "value": 3.12,
+     "status": "sekunder",
+     "source": "Skripsi UMY (Bab I), Tabel 1.2 Persentase Penduduk Miskin menurut Kab/Kota DKI 2009-2014 (mengutip BPS DKI)",
+     "source_url": "https://etd.umy.ac.id/25603/5/Bab%20I.pdf"
+    },
+    {
+     "year": 2013,
+     "value": 3.1,
+     "status": "sekunder",
+     "source": "Skripsi UMY (Bab I), Tabel 1.2 Persentase Penduduk Miskin menurut Kab/Kota DKI 2009-2014 (mengutip BPS DKI)",
+     "source_url": "https://etd.umy.ac.id/25603/5/Bab%20I.pdf"
+    },
+    {
+     "year": 2016,
+     "value": 3.19,
+     "status": "sekunder",
+     "source": "Databoks - Statistik Persentase Penduduk Miskin di Kota Jakarta Timur 2016-2025 (mengutip BPS)",
+     "source_url": "https://databoks.katadata.co.id/demografi/statistik/3bfc1cd928a9d5e/3-94-penduduk-di-kota-jakarta-timur-masuk-kategori-miskin"
+    },
+    {
+     "year": 2017,
+     "value": 3.31,
+     "status": "resmi",
+     "source": "Perkim.id (Kementerian PKP) - Profil Perumahan DKI Jakarta, tabel kemiskinan kab/kota 2017-2018 (mengutip BPS DKI)",
+     "source_url": "https://perkim.id/en/profil-pkp/profil-provinsi/profil-perumahan-dan-kawasan-permukiman-daerah-khusus-ibukota-jakarta/"
+    },
+    {
+     "year": 2018,
+     "value": 3.14,
+     "status": "resmi",
+     "source": "Perkim.id (Kementerian PKP) - Profil Perumahan DKI Jakarta, tabel kemiskinan kab/kota 2017-2018 (mengutip BPS DKI)",
+     "source_url": "https://perkim.id/en/profil-pkp/profil-provinsi/profil-perumahan-dan-kawasan-permukiman-daerah-khusus-ibukota-jakarta/"
+    },
+    {
+     "year": 2019,
+     "value": 3.12,
+     "status": "resmi",
+     "source": "Kelurahan Pulo Gebang - publikasi 2025 (mengutip BPS DKI)",
+     "source_url": "https://timur.jakarta.go.id/ppid/files/4.%20pulogebang%20-%202025%20-%20Profil%20Perekonomian%20Kelurahan%20Pulo%20Gebang%20Tahun%202024%20Smt%202.pdf"
+    },
+    {
+     "year": 2020,
+     "value": 4.16,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 4.28,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 4.3,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 4.2,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 4.09,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2025,
+     "value": 3.94,
+     "status": "sekunder",
+     "source": "Statsindo (agregator data BPS)",
+     "source_url": "https://www.statsindo.com/data/kabupaten-kota/kota-jakarta-timur/"
+    }
+   ]
+  },
+  {
+   "code": "miskin_jiwa",
+   "name": "Jumlah Penduduk Miskin",
+   "unit": "ribu jiwa",
+   "category": "Kemiskinan",
+   "region": "Kota Jakarta Timur",
+   "definition": "Cacah penduduk miskin dalam ribu jiwa menurut tabel BPS; kalikan 1.000 untuk mendapatkan jiwa.",
+   "keywords": "kemiskinan miskin jiwa jumlah cacah",
+   "series": [
+    {
+     "year": 2010,
+     "value": 91.6,
+     "status": "sekunder",
+     "source": "Jurnal JMPD IPB 2017 (mengutip BPS Jaktim)",
+     "source_url": "https://journal.ipb.ac.id/jurnalmpd/article/download/27542/17648/85722"
+    },
+    {
+     "year": 2014,
+     "value": 96.5,
+     "status": "resmi",
+     "source": "BPS Kota Jakarta Timur - Statistik Daerah Jakarta Timur 2016 (mengutip Jakarta Dalam Angka 2016): kemiskinan 2014-2015",
+     "source_url": "https://searchengine.web.bps.go.id/deep?content=publication&id=3467e4d4d1b6906647913462&mfd=3172&page=1&q=Statistik+Daerah+Jakarta+Timur+2016"
+    },
+    {
+     "year": 2015,
+     "value": 91.4,
+     "status": "resmi",
+     "source": "BPS Kota Jakarta Timur - Statistik Daerah Jakarta Timur 2016 (mengutip Jakarta Dalam Angka 2016): kemiskinan 2014-2015",
+     "source_url": "https://searchengine.web.bps.go.id/deep?content=publication&id=3467e4d4d1b6906647913462&mfd=3172&page=1&q=Statistik+Daerah+Jakarta+Timur+2016"
+    },
+    {
+     "year": 2017,
+     "value": 95.67,
+     "status": "resmi",
+     "source": "Perkim.id (Kementerian PKP) - Profil Perumahan DKI Jakarta, tabel kemiskinan kab/kota 2017-2018 (mengutip BPS DKI)",
+     "source_url": "https://perkim.id/en/profil-pkp/profil-provinsi/profil-perumahan-dan-kawasan-permukiman-daerah-khusus-ibukota-jakarta/"
+    },
+    {
+     "year": 2018,
+     "value": 91.38,
+     "status": "resmi",
+     "source": "Perkim.id (Kementerian PKP) - Profil Perumahan DKI Jakarta, tabel kemiskinan kab/kota 2017-2018 (mengutip BPS DKI)",
+     "source_url": "https://perkim.id/en/profil-pkp/profil-provinsi/profil-perumahan-dan-kawasan-permukiman-daerah-khusus-ibukota-jakarta/"
+    },
+    {
+     "year": 2019,
+     "value": 91.51,
+     "status": "resmi",
+     "source": "Kelurahan Pulo Gebang - publikasi 2025 (mengutip BPS DKI)",
+     "source_url": "https://timur.jakarta.go.id/ppid/files/4.%20pulogebang%20-%202025%20-%20Profil%20Perekonomian%20Kelurahan%20Pulo%20Gebang%20Tahun%202024%20Smt%202.pdf"
+    },
+    {
+     "year": 2020,
+     "value": 122.73,
+     "status": "resmi",
+     "source": "Kelurahan Pulo Gebang - publikasi 2025 (mengutip BPS DKI)",
+     "source_url": "https://timur.jakarta.go.id/ppid/files/4.%20pulogebang%20-%202025%20-%20Profil%20Perekonomian%20Kelurahan%20Pulo%20Gebang%20Tahun%202024%20Smt%202.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 125.37,
+     "status": "resmi",
+     "source": "Kelurahan Pulo Gebang - publikasi 2025 (mengutip BPS DKI)",
+     "source_url": "https://timur.jakarta.go.id/ppid/files/4.%20pulogebang%20-%202025%20-%20Profil%20Perekonomian%20Kelurahan%20Pulo%20Gebang%20Tahun%202024%20Smt%202.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 126.63,
+     "status": "resmi",
+     "source": "Kelurahan Pulo Gebang - publikasi 2025 (mengutip BPS DKI)",
+     "source_url": "https://timur.jakarta.go.id/ppid/files/4.%20pulogebang%20-%202025%20-%20Profil%20Perekonomian%20Kelurahan%20Pulo%20Gebang%20Tahun%202024%20Smt%202.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 124.22,
+     "status": "resmi",
+     "source": "Kelurahan Pulo Gebang - publikasi 2025 (mengutip BPS DKI)",
+     "source_url": "https://timur.jakarta.go.id/ppid/files/4.%20pulogebang%20-%202025%20-%20Profil%20Perekonomian%20Kelurahan%20Pulo%20Gebang%20Tahun%202024%20Smt%202.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 121.52,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta - tabel IPM 2023 & kemiskinan 2024",
+     "source_url": "https://jakarta.bps.go.id/en/statistics-table/2/NjQ1IzI=/garis-kemiskinan-jumlah-dan-persentase-"
+    },
+    {
+     "year": 2025,
+     "value": 117.4,
+     "status": "sekunder",
+     "source": "Statsindo (agregator data BPS)",
+     "source_url": "https://www.statsindo.com/data/kabupaten-kota/kota-jakarta-timur/"
+    }
+   ]
+  },
+  {
+   "code": "garis_kemiskinan",
+   "name": "Garis Kemiskinan",
+   "unit": "Rp/kapita/bulan",
+   "category": "Kemiskinan",
+   "region": "Kota Jakarta Timur",
+   "definition": "Ambang pengeluaran per kapita per bulan untuk status miskin; bukan jumlah penduduk miskin.",
+   "keywords": "kemiskinan garis kemiskinan gk rp kapita",
+   "series": [
+    {
+     "year": 2014,
+     "value": 391205.0,
+     "status": "resmi",
+     "source": "BPS Kota Jakarta Timur - Statistik Daerah Jakarta Timur 2016 (mengutip Jakarta Dalam Angka 2016): kemiskinan 2014-2015",
+     "source_url": "https://searchengine.web.bps.go.id/deep?content=publication&id=3467e4d4d1b6906647913462&mfd=3172&page=1&q=Statistik+Daerah+Jakarta+Timur+2016"
+    },
+    {
+     "year": 2015,
+     "value": 412515.0,
+     "status": "resmi",
+     "source": "BPS Kota Jakarta Timur - Statistik Daerah Jakarta Timur 2016 (mengutip Jakarta Dalam Angka 2016): kemiskinan 2014-2015",
+     "source_url": "https://searchengine.web.bps.go.id/deep?content=publication&id=3467e4d4d1b6906647913462&mfd=3172&page=1&q=Statistik+Daerah+Jakarta+Timur+2016"
+    },
+    {
+     "year": 2020,
+     "value": 581954.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 594849.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 630842.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 669713.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 697472.0,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    }
+   ]
+  },
+  {
+   "code": "tpt",
+   "name": "Tingkat Pengangguran Terbuka",
+   "unit": "%",
+   "category": "Ketenagakerjaan",
+   "region": "Kota Jakarta Timur",
+   "definition": "Persentase pengangguran terhadap angkatan kerja berdasarkan Sakernas/BPS.",
+   "keywords": "pengangguran tpt kerja angkatan kerja ketenagakerjaan sakernas",
+   "series": [
+    {
+     "year": 2013,
+     "value": 8.99,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta - Jakarta Dalam Angka 2016 (via PPID Pemprov DKI); baris Jakarta Timur: penduduk 2015, TPT dan TPAK 2013-2015",
+     "source_url": "https://ppid.jakarta.go.id/assets/pdf/BPS-2016.pdf"
+    },
+    {
+     "year": 2014,
+     "value": 8.72,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta - Jakarta Dalam Angka 2016 (via PPID Pemprov DKI); baris Jakarta Timur: penduduk 2015, TPT dan TPAK 2013-2015",
+     "source_url": "https://ppid.jakarta.go.id/assets/pdf/BPS-2016.pdf"
+    },
+    {
+     "year": 2015,
+     "value": 9.13,
+     "status": "sekunder",
+     "source": "Jurnal JMPD IPB 2017 (mengutip BPS Jaktim)",
+     "source_url": "https://journal.ipb.ac.id/jurnalmpd/article/download/27542/17648/85722"
+    },
+    {
+     "year": 2017,
+     "value": 7.8,
+     "status": "resmi",
+     "source": "Pemprov DKI (statistik.jakarta.go.id) - Ketenagakerjaan DKI berdasarkan Sakernas 2017",
+     "source_url": "https://statistik.jakarta.go.id/ketenagakerjaan-dki-jakarta-berdasarkan-sakernas-tahun-2017/"
+    },
+    {
+     "year": 2018,
+     "value": 6.67,
+     "status": "sekunder",
+     "source": "Republika - BPS: Tingkat Pengangguran Terbuka di Jakarta Turun (Agustus 2018, mengutip BPS DKI)",
+     "source_url": "https://nasional.republika.co.id/berita/nasional/jabodetabek-nasional/phpuwp409/bps-tingkat-pengangguran-terbuka-di-jakarta-turun"
+    },
+    {
+     "year": 2019,
+     "value": 6.35,
+     "status": "resmi",
+     "source": "Kelurahan Pulo Gebang - publikasi 2025 (mengutip BPS DKI)",
+     "source_url": "https://timur.jakarta.go.id/ppid/files/4.%20pulogebang%20-%202025%20-%20Profil%20Perekonomian%20Kelurahan%20Pulo%20Gebang%20Tahun%202024%20Smt%202.pdf"
+    },
+    {
+     "year": 2020,
+     "value": 9.29,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 8.23,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 8.39,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 7.24,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 6.95,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2025,
+     "value": 6.78,
+     "status": "resmi",
+     "source": "BPS RI - TPT menurut jenis kelamin dan kab/kota 2025",
+     "source_url": "https://www.bps.go.id/id/statistics-table/2/MjgyNCMy/tingkat-pengangguran-terbuka-menurut-jenis-kelamin-dan-kabupaten-kota.html"
+    }
+   ]
+  },
+  {
+   "code": "tpak",
+   "name": "Tingkat Partisipasi Angkatan Kerja",
+   "unit": "%",
+   "category": "Ketenagakerjaan",
+   "region": "Kota Jakarta Timur",
+   "definition": "Persentase angkatan kerja terhadap penduduk usia kerja berdasarkan Sakernas/BPS.",
+   "keywords": "tpak partisipasi angkatan kerja ketenagakerjaan sakernas",
+   "series": [
+    {
+     "year": 2013,
+     "value": 64.9,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta - Jakarta Dalam Angka 2016 (via PPID Pemprov DKI); baris Jakarta Timur: penduduk 2015, TPT dan TPAK 2013-2015",
+     "source_url": "https://ppid.jakarta.go.id/assets/pdf/BPS-2016.pdf"
+    },
+    {
+     "year": 2014,
+     "value": 64.83,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta - Jakarta Dalam Angka 2016 (via PPID Pemprov DKI); baris Jakarta Timur: penduduk 2015, TPT dan TPAK 2013-2015",
+     "source_url": "https://ppid.jakarta.go.id/assets/pdf/BPS-2016.pdf"
+    },
+    {
+     "year": 2015,
+     "value": 64.55,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta - Jakarta Dalam Angka 2016 (via PPID Pemprov DKI); baris Jakarta Timur: penduduk 2015, TPT dan TPAK 2013-2015",
+     "source_url": "https://ppid.jakarta.go.id/assets/pdf/BPS-2016.pdf"
+    },
+    {
+     "year": 2018,
+     "value": 61.77,
+     "status": "sekunder",
+     "source": "Republika - BPS: Tingkat Pengangguran Terbuka di Jakarta Turun (Agustus 2018, mengutip BPS DKI)",
+     "source_url": "https://nasional.republika.co.id/berita/nasional/jabodetabek-nasional/phpuwp409/bps-tingkat-pengangguran-terbuka-di-jakarta-turun"
+    },
+    {
+     "year": 2020,
+     "value": 61.98,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 60.85,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 61.26,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 65.11,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 64.49,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ipm_lama",
+   "name": "IPM Seri Lama (UHH SP2010)",
+   "unit": "poin",
+   "category": "Pembangunan Manusia",
+   "region": "Kota Jakarta Timur",
+   "definition": "Indeks Pembangunan Manusia dengan umur harapan hidup basis Sensus Penduduk 2010; tidak disambung langsung dengan seri baru.",
+   "keywords": "ipm indeks pembangunan manusia uh h sp2010 lama",
+   "series": [
+    {
+     "year": 2011,
+     "value": 78.82,
+     "status": "sekunder",
+     "source": "Wikipedia - IPM kab/kota DKI 2011",
+     "source_url": "https://id.wikipedia.org/wiki/Daftar_kabupaten_dan_kota_administrasi_di_Daerah_Khusus_Ibukota_Jakarta_menurut_IPM_tahun_2011"
+    },
+    {
+     "year": 2012,
+     "value": 79.52,
+     "status": "sekunder",
+     "source": "Skripsi Undip Bab II, tabel IPM (cuplikan; label tahun terpotong, 2012-2016 disimpulkan dari kecocokan 2014 & 2016)",
+     "source_url": "https://eprints.undip.ac.id/59180/3/BAB-II.pdf"
+    },
+    {
+     "year": 2013,
+     "value": 79.88,
+     "status": "sekunder",
+     "source": "Skripsi Undip Bab II, tabel IPM (cuplikan; label tahun terpotong, 2012-2016 disimpulkan dari kecocokan 2014 & 2016)",
+     "source_url": "https://eprints.undip.ac.id/59180/3/BAB-II.pdf"
+    },
+    {
+     "year": 2014,
+     "value": 80.4,
+     "status": "sekunder",
+     "source": "Skripsi Undip Bab II, tabel IPM (cuplikan; label tahun terpotong, 2012-2016 disimpulkan dari kecocokan 2014 & 2016)",
+     "source_url": "https://eprints.undip.ac.id/59180/3/BAB-II.pdf"
+    },
+    {
+     "year": 2015,
+     "value": 80.73,
+     "status": "sekunder",
+     "source": "Skripsi Undip Bab II, tabel IPM (cuplikan; label tahun terpotong, 2012-2016 disimpulkan dari kecocokan 2014 & 2016)",
+     "source_url": "https://eprints.undip.ac.id/59180/3/BAB-II.pdf"
+    },
+    {
+     "year": 2016,
+     "value": 81.28,
+     "status": "sekunder",
+     "source": "Skripsi Undip Bab II, tabel IPM (cuplikan; label tahun terpotong, 2012-2016 disimpulkan dari kecocokan 2014 & 2016)",
+     "source_url": "https://eprints.undip.ac.id/59180/3/BAB-II.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ipm",
+   "name": "Indeks Pembangunan Manusia (UHH LF SP2020)",
+   "unit": "poin",
+   "category": "Pembangunan Manusia",
+   "region": "Kota Jakarta Timur",
+   "definition": "IPM metode baru dengan umur harapan hidup dan lama sekolah basis SP2020.",
+   "keywords": "ipm indeks pembangunan manusia uh h lf sp2020 baru",
+   "series": [
+    {
+     "year": 2020,
+     "value": 82.84,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 83.14,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 83.6,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 84.26,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 84.76,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2025,
+     "value": 85.51,
+     "status": "sekunder",
+     "source": "BPS DKI Jakarta - Perkembangan Indikator Sosial DKI Jakarta 2016-2025 (publikasi 27/03/2026; angka Jaktim 85,51 dibaca dari Metro TV 05/11/2025 dan GoodStats, publikasi aslinya belum dibuka)",
+     "source_url": "https://jakarta.bps.go.id/id/publication/2026/03/27/ff366465e97ea80852c3838d/perkembangan-indikator-sosial-provinsi-dki-jakarta-2016-2025.html"
+    }
+   ]
+  },
+  {
+   "code": "pertumbuhan_ekonomi",
+   "name": "Pertumbuhan Ekonomi",
+   "unit": "%",
+   "category": "Ekonomi",
+   "region": "Kota Jakarta Timur",
+   "definition": "Laju pertumbuhan PDRB atas dasar harga konstan; beberapa titik berasal dari sumber sekunder/lampiran.",
+   "keywords": "pertumbuhan ekonomi pdrb adhk laju",
+   "series": [
+    {
+     "year": 2012,
+     "value": 6.13,
+     "status": "resmi",
+     "source": "DPMPTSP DKI - Potensi Investasi Pariwisata (cuplikan pencarian)",
+     "source_url": "https://ptsp.jakarta.go.id/penanaman_modal/files/sektor-investasi/Potensi-Investasi-Pariwisata-DKI-Jakarta.pdf"
+    },
+    {
+     "year": 2013,
+     "value": 5.89,
+     "status": "resmi",
+     "source": "DPMPTSP DKI - Potensi Investasi Pariwisata (cuplikan pencarian)",
+     "source_url": "https://ptsp.jakarta.go.id/penanaman_modal/files/sektor-investasi/Potensi-Investasi-Pariwisata-DKI-Jakarta.pdf"
+    },
+    {
+     "year": 2014,
+     "value": 6.15,
+     "status": "resmi",
+     "source": "DPMPTSP DKI - Potensi Investasi Pariwisata (cuplikan pencarian)",
+     "source_url": "https://ptsp.jakarta.go.id/penanaman_modal/files/sektor-investasi/Potensi-Investasi-Pariwisata-DKI-Jakarta.pdf"
+    },
+    {
+     "year": 2015,
+     "value": 5.41,
+     "status": "resmi",
+     "source": "DPMPTSP DKI - Potensi Investasi Pariwisata (cuplikan pencarian)",
+     "source_url": "https://ptsp.jakarta.go.id/penanaman_modal/files/sektor-investasi/Potensi-Investasi-Pariwisata-DKI-Jakarta.pdf"
+    },
+    {
+     "year": 2016,
+     "value": 6.15,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2017,
+     "value": 6.25,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2018,
+     "value": 6.1,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2019,
+     "value": 5.03,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2020,
+     "value": -4.47,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2021,
+     "value": 4.77,
+     "status": "sekunder",
+     "source": "Jurnal Unimor (JEP, Vol 7 No 4, Des 2025) - pertumbuhan ekonomi Jakarta Timur 2020-2022 (mengutip BPS Jaktim)",
+     "source_url": "https://jurnal.unimor.ac.id/JEP/article/download/10528/2692/32921"
+    },
+    {
+     "year": 2022,
+     "value": 5.06,
+     "status": "sekunder",
+     "source": "Jurnal Unimor (JEP, Vol 7 No 4, Des 2025) - pertumbuhan ekonomi Jakarta Timur 2020-2022 (mengutip BPS Jaktim)",
+     "source_url": "https://jurnal.unimor.ac.id/JEP/article/download/10528/2692/32921"
+    },
+    {
+     "year": 2024,
+     "value": 4.49,
+     "status": "sekunder",
+     "source": "Databoks - TPT Jaktim (cuplikan)",
+     "source_url": "https://databoks.katadata.co.id/ketenagakerjaan/statistik/43aa2e72be92a5c/persentase-pengangguran-2024-di-kota-jakarta-timur-6-95"
+    },
+    {
+     "year": 2025,
+     "value": 5.17,
+     "status": "sekunder",
+     "source": "Statsindo (agregator data BPS)",
+     "source_url": "https://www.statsindo.com/data/kabupaten-kota/kota-jakarta-timur/"
+    }
+   ]
+  },
+  {
+   "code": "pdrb",
+   "name": "PDRB per Kapita ADHB",
+   "unit": "juta Rp",
+   "category": "Ekonomi",
+   "region": "Kota Jakarta Timur",
+   "definition": "PDRB atas dasar harga berlaku per kapita; harga berjalan sehingga dipengaruhi inflasi.",
+   "keywords": "pdrb ekonomi produk domestik regional bruto per kapita adhb",
+   "series": [
+    {
+     "year": 2016,
+     "value": 132.256,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2017,
+     "value": 143.358,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2018,
+     "value": 155.398,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2019,
+     "value": 168.094,
+     "status": "sekunder",
+     "source": "Jurnal JUMSI 2022 (mengutip BPS DKI)",
+     "source_url": "https://jurnal.ulb.ac.id/index.php/JUMSI/article/download/3252/2592"
+    },
+    {
+     "year": 2020,
+     "value": 155.207,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2021,
+     "value": 163.971,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2022,
+     "value": 178.431,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2023,
+     "value": 192.357,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2024,
+     "value": 204.344,
+     "status": "resmi",
+     "source": "Bappeda DKI - Renstra Kota Jaktim 2025-2029 (mengutip BPS); dibaca 100 ribu karakter pertama",
+     "source_url": "https://bappeda.jakarta.go.id/rpjmd/storage/documents/files/81tmomp384c4402Bf1Br1iBeDiGRGHsZlI33Q2Tz.pdf"
+    },
+    {
+     "year": 2025,
+     "value": 218.52,
+     "status": "sekunder",
+     "source": "Databoks - PDRB per kapita 2025",
+     "source_url": "https://databoks.katadata.co.id/pdb/statistik/8599aceb78bcd89/pdrb-adhb-per-kapita-kota-jakarta-timur-rp-218-52-juta-data-per-2025"
+    }
+   ]
+  },
+  {
+   "code": "pdrb_per_kapita_adhk",
+   "name": "PDRB per Kapita ADHK 2010",
+   "unit": "juta Rp",
+   "category": "Ekonomi",
+   "region": "Kota Jakarta Timur",
+   "definition": "PDRB atas dasar harga konstan 2010 per kapita; titik data masih jarang.",
+   "keywords": "pdrb per kapita adhk 2010 harga konstan",
+   "series": [
+    {
+     "year": 2010,
+     "value": 68.93,
+     "status": "sekunder",
+     "source": "Jurnal JMPD IPB 2017 (mengutip BPS Jaktim)",
+     "source_url": "https://journal.ipb.ac.id/jurnalmpd/article/download/27542/17648/85722"
+    },
+    {
+     "year": 2015,
+     "value": 87.65,
+     "status": "sekunder",
+     "source": "Jurnal JMPD IPB 2017 (mengutip BPS Jaktim)",
+     "source_url": "https://journal.ipb.ac.id/jurnalmpd/article/download/27542/17648/85722"
+    }
+   ]
+  },
+  {
+   "code": "inflasi",
+   "name": "Inflasi y-on-y (Agustus)",
+   "unit": "%",
+   "category": "Harga",
+   "region": "Provinsi DKI Jakarta",
+   "definition": "Perubahan IHK year-on-year bulan Agustus; kota IHK DKI Jakarta adalah Jakarta.",
+   "keywords": "inflasi ihk harga konsumen",
+   "series": [
+    {
+     "year": 2025,
+     "value": 2.16,
+     "status": "resmi",
+     "source": "BPS DKI Jakarta — BRS IHK",
+     "source_url": "https://jakarta.bps.go.id/id/pressrelease/2025/09/01/1229/perkembangan-indeks-harga-konsumen-provinsi-dki-jakarta-agustus-2025.html"
+    }
+   ]
+  }
+ ]
+}

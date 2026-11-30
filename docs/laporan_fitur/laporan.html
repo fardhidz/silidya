@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Fitur Aplikasi Si Lidya 2.0</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #17233b; margin: 0; font-size: 10.5pt; line-height: 1.55; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+  .cover .logo { width: 74px; height: 74px; border-radius: 18px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+  .cover h1 { font-size: 30pt; margin: 0 0 6px; color: #0f2a6b; }
+  .cover h2 { font-size: 15pt; margin: 0 0 30px; font-weight: 500; color: #3b55a5; }
+  .cover .meta { border-top: 3px solid #2563eb; padding-top: 14px; color: #45536e; font-size: 10pt; }
+  .cover .meta b { color: #17233b; }
+  h2.sec { font-size: 15pt; color: #0f2a6b; border-bottom: 2.5px solid #2563eb; padding-bottom: 5px; margin: 0 0 10px; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #123c8f; margin: 14px 0 4px; page-break-after: avoid; }
+  p { margin: 0 0 8px; text-align: justify; }
+  .section { page-break-before: always; }
+  figure { margin: 12px 0 14px; page-break-inside: avoid; }
+  figure.screenshot img { width: 100%; border: 1px solid #ccd6e4; border-radius: 8px; box-shadow: 0 3px 10px rgba(15, 42, 107, .10); }
+  figure.mobile { display: flex; gap: 14px; }
+  figure.mobile > div { flex: 1; text-align: center; }
+  figure.mobile img { width: 100%; max-width: 62mm; border: 1px solid #ccd6e4; border-radius: 10px; box-shadow: 0 3px 10px rgba(15, 42, 107, .10); }
+  figcaption { font-size: 8.5pt; color: #5b6b85; margin-top: 5px; font-style: italic; text-align: center; }
+  ul { margin: 0 0 8px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #0f2a6b; color: #fff; text-align: left; padding: 6px 9px; }
+  td { border: 1px solid #d7dfeb; padding: 6px 9px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f3f6fb; }
+  .cards { display: flex; gap: 10px; margin: 12px 0; }
+  .card { flex: 1; border: 1px solid #d7dfeb; border-radius: 10px; padding: 10px 12px; background: #f6f9ff; text-align: center; }
+  .card b { display: block; font-size: 15pt; color: #123c8f; }
+  .card span { font-size: 8.5pt; color: #5b6b85; }
+  .note { background: #fff7e6; border-left: 4px solid #f0a92e; padding: 8px 12px; font-size: 9.5pt; border-radius: 0 8px 8px 0; margin: 10px 0; }
+  .toc { page-break-after: always; }
+  .toc ol { padding-left: 22px; }
+  .toc li { margin-bottom: 5px; }
+  .footer-note { font-size: 8.5pt; color: #7c8aa0; border-top: 1px solid #d7dfeb; margin-top: 20px; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ================= SAMPUL ================= -->
+<div class="cover">
+  <div class="logo">SL</div>
+  <h1>Laporan Fitur Aplikasi</h1>
+  <h2>Si Lidya 2.0 &mdash; Portal Statistik &amp; Asisten AI<br>BPS Kota Administrasi Jakarta Timur</h2>
+  <div class="cards" style="max-width:150mm">
+    <div class="card"><b>9.782</b><span>SLS terpetakan</span></div>
+    <div class="card"><b>10</b><span>Kecamatan</span></div>
+    <div class="card"><b>65</b><span>Kelurahan</span></div>
+    <div class="card"><b>7</b><span>Seri indikator</span></div>
+  </div>
+  <div class="meta">
+    <b>Versi aplikasi:</b> Si Lidya 2.0 &nbsp;&bull;&nbsp; <b>Tanggal:</b> 27 November 2026<br>
+    <b>Lingkup:</b> deskripsi fitur beserta tangkapan layar antarmuka (web &amp; mobile) dan spesifikasi teknis.<br>
+    <b>Dokumen ini disusun otomatis dari aplikasi yang berjalan</b> (build produksi, data resmi + contoh).
+  </div>
+</div>
+
+<!-- ================= DAFTAR ISI ================= -->
+<div class="toc">
+  <h2 class="sec">Daftar Isi</h2>
+  <ol>
+    <li>Gambaran Umum Aplikasi</li>
+    <li>Beranda &mdash; Portal Pencarian Data</li>
+    <li>Tabel Statistik Dinamis
+      <ul><li>Indikator tahunan</li><li>Per Kecamatan</li></ul></li>
+    <li>Peta Statistik 9.782 SLS</li>
+    <li>Topik Populer</li>
+    <li>Publikasi &amp; Berita</li>
+    <li>Konsultasi AI &mdash; Si Lidya (Powered by Gemini)</li>
+    <li>Akses Mobile &amp; Aplikasi APK</li>
+    <li>Infrastruktur Data</li>
+    <li>Spesifikasi Teknis</li>
+    <li>Catatan &amp; Rekomendasi</li>
+  </ol>
+</div>
+
+<!-- ================= 1. GAMBARAN UMUM ================= -->
+<div>
+  <h2 class="sec">1. Gambaran Umum Aplikasi</h2>
+  <p><b>Si Lidya 2.0</b> adalah portal statistik satu atap untuk data Kota Administrasi Jakarta Timur.
+  Aplikasi menyajikan data kependudukan, kemiskinan, ketenagakerjaan, ekonomi, dan wilayah dalam bentuk
+  tabel dinamis, peta statistik tingkat SLS (Sekeling Lingkungan Setempat), publikasi resmi, serta asisten
+  tanya-jawab berbasis AI yang terhubung ke basis pengetahuan BPS.</p>
+  <p>Aplikasi dibangun sebagai <b>PWA (Progressive Web App)</b> sehingga dapat diakses lewat peramban,
+  dipasang di ponsel, dan dibungkus menjadi <b>APK Android</b>. Backend FastAPI menyediakan layanan AI
+  (proxy Gemini), database indikator, dan pembacaan dokumen PDF publikasi.</p>
+  <h3>Modul utama</h3>
+  <table>
+    <tr><th>Modul</th><th>Fungsi</th></tr>
+    <tr><td>Beranda</td><td>Portal pencarian-first: satu kolom tanya menjawab angka, topik, dan halaman.</td></tr>
+    <tr><td>Tabel Statistik</td><td>Indikator tahunan (2020&ndash;2025) dan ringkasan wilayah Per Kecamatan.</td></tr>
+    <tr><td>Peta Statistik</td><td>Choropleth 9.782 poligon SLS, filter kecamatan, pencarian lokasi.</td></tr>
+    <tr><td>Topik Populer</td><td>Sajian naratif angka resmi lintas sektor per topik.</td></tr>
+    <tr><td>Publikasi &amp; Berita</td><td>Katalog 16 publikasi resmi dengan pembaca PDF in-app dan 5 berita terkini.</td></tr>
+    <tr><td>Tanya AI (Konsultasi)</td><td>Asisten "Si Lidya" didukung Gemini dengan grounding pengetahuan dasar BPS + jawaban lokal.</td></tr>
+  </table>
+</div>
+
+<!-- ================= 2. BERANDA ================= -->
+<div class="section">
+  <h2 class="sec">2. Beranda &mdash; Portal Pencarian Data</h2>
+  <p>Beranda dirancang <i>search-first</i>: kolom tanya berada di posisi paling menonjol, dilengkapi
+  tombol <b>Tanya AI</b>, chip pertanyaan populer (jumlah penduduk, angka kemiskinan, pengangguran),
+  dan kartu statistik kunci (luas wilayah, jumlah SLS, kelurahan/kecamatan). Di bawahnya tersedia
+  kartu <i>Contoh Jawaban AI</i> dan bagian <b>Akses cepat</b> ke seluruh modul.</p>
+  <figure class="screenshot">
+    <img src="shots/beranda.png" alt="Beranda desktop">
+    <figcaption>Gbr. 2.1 &mdash; Beranda (tampilan desktop).</figcaption>
+  </figure>
+  <ul>
+    <li>Pencarian menggabungkan hasil dari halaman aplikasi, indikator, topik, dan FAQ lokal.</li>
+    <li>Setiap kartu statistik menampilkan angka beserta sumbernya.</li>
+    <li>Seluruh elemen responsif hingga lebar ponsel 390&nbsp;px.</li>
+  </ul>
+</div>
+
+<!-- ================= 3. TABEL ================= -->
+<div class="section">
+  <h2 class="sec">3. Tabel Statistik Dinamis</h2>
+  <h3>3.1 Indikator tahunan</h3>
+  <p>Tab ini memuat 7 seri indikator (penduduk, IPM, kemiskinan, TPT, PDRB, dan lainnya) dalam bentuk
+  kartu statistik, <b>grafik tren interaktif</b> per indikator, dan tabel nilai per tahun. Setiap angka
+  diberi label status <b>resmi</b> atau <b>contoh (dummy)</b> beserta sumbernya, sehingga pengguna tidak
+  keliru membaca data simulasi. Unduh CSV tersedia untuk ekspor.</p>
+  <figure class="screenshot">
+    <img src="shots/tabel_tahunan.png" alt="Tabel indikator tahunan">
+    <figcaption>Gbr. 3.1 &mdash; Tab Indikator tahunan dengan grafik tren dan ledger per tahun.</figcaption>
+  </figure>
+
+  <h3>3.2 Per Kecamatan</h3>
+  <p>Tab kedua menyajikan ringkasan 10 kecamatan se-Jakarta Timur: luas wilayah, jumlah SLS, jumlah
+  sub-SLS, indeks kekompakan, dan persentase bukan RT. Dilengkapi pencarian kecamatan, pengurutan
+  (mis. luas tertinggi), dan kartu ringkas pada tampilan mobile.</p>
+  <figure class="screenshot">
+    <img src="shots/tabel_kecamatan.png" alt="Tabel per kecamatan desktop">
+    <figcaption>Gbr. 3.2 &mdash; Tab Per Kecamatan (desktop).</figcaption>
+  </figure>
+  <div class="note">Catatan: BPS tidak merilis tabel indikator statistik di bawah tingkat kota, sehingga
+  tab ini menampilkan <b>profil wilayah kecamatan</b> (luas, jumlah SLS/sub-SLS) dari dataset aplikasi,
+  bukan indikator sosial-ekonomi per kecamatan.</div>
+</div>
+
+<!-- ================= 4. PETA ================= -->
+<div class="section">
+  <h2 class="sec">4. Peta Statistik 9.782 SLS</h2>
+  <p>Modul peta memvisualisasikan <b>9.782 poligon SLS</b> Kota Jakarta Timur sebagai choropleth.
+  Pengguna dapat memilih indikator (luas wilayah, kekompakan, bukan RT), metode klasifikasi
+  (kuantil/interval sama), jumlah kelas, serta <b>filter per kecamatan</b> yang otomatis menggeser
+  tampilan ke kecamatan terpilih. Pencarian SLS/kelurahan dan panel detail tersedia per poligon.</p>
+  <figure class="screenshot">
+    <img src="shots/peta.png" alt="Peta choropleth SLS Jakarta Timur">
+    <figcaption>Gbr. 4.1 &mdash; Peta choropleth indikator luas wilayah (km&sup2;), klasifikasi kuantil 6 kelas.</figcaption>
+  </figure>
+  <div class="note">Gambar 4.1 dirender dari <b>dataset asli aplikasi</b> (<code>sls.geojson</code> + nilai
+  <code>luas_km2</code>, klasifikasi kuantil dan palet warna yang sama dengan aplikasi) karena kanvas peta
+  WebGL tidak dapat ditangkap pada mode screenshot otomatis. Tampilan, legenda, dan filter identik dengan
+  aplikasi berjalan.</div>
+</div>
+
+<!-- ================= 5. TOPIK ================= -->
+<div class="section">
+  <h2 class="sec">5. Topik Populer</h2>
+  <p>Halaman Topik merangkum 5 topik paling dicari pengguna data BPS (penduduk, kemiskinan,
+  ketenagakerjaan, IPM, ekonomi) dalam narasi singkat dengan angka resmi tingkat kota, tautan ke
+  tabel dan peta terkait, serta sumber tiap angka.</p>
+  <figure class="screenshot">
+    <img src="shots/topik.png" alt="Halaman topik populer">
+    <figcaption>Gbr. 5.1 &mdash; Halaman Topik Populer.</figcaption>
+  </figure>
+</div>
+
+<!-- ================= 6. PUBLIKASI & BERITA ================= -->
+<div class="section">
+  <h2 class="sec">6. Publikasi &amp; Berita</h2>
+  <p>Katalog <b>16 publikasi resmi</b> (Makro, Sosial, dan sektor lainnya) dapat dibuka langsung di
+  dalam aplikasi melalui <b>pembaca PDF in-app</b> &mdash; tanpa berpindah ke aplikasi lain. Berkas PDF
+  dilayani dari folder publikasi yang dapat disinkronkan (mis. Google Drive).</p>
+  <figure class="screenshot">
+    <img src="shots/publikasi.png" alt="Halaman publikasi">
+    <figcaption>Gbr. 6.1 &mdash; Katalog publikasi resmi dengan pembaca PDF.</figcaption>
+  </figure>
+  <p>Halaman <b>Berita</b> menampilkan 5 informasi terkini seputar kegiatan dan rilis BPS Kota Jakarta
+  Timur sebagai pengantar menuju konsultasi AI.</p>
+  <figure class="screenshot" style="max-width:75%">
+    <img src="shots/berita.png" alt="Halaman berita">
+    <figcaption>Gbr. 6.2 &mdash; Halaman Berita.</figcaption>
+  </figure>
+</div>
+
+<!-- ================= 7. KONSULTASI AI ================= -->
+<div class="section">
+  <h2 class="sec">7. Konsultasi AI &mdash; Si Lidya (Powered by Gemini)</h2>
+  <p>Fitur unggulan 2.0 adalah asisten <b>Si Lidya</b>. Pertanyaan pengguna dijawab oleh model
+  <b>Gemini</b> (melalui proxy backend, kunci API tidak pernah menyentuh sisi pengguna) dengan
+  <b>grounding</b> pada: (1) berkas pengetahuan dasar BPS Kota Jakarta Timur (profil wilayah, deret
+  waktu indikator 2020&ndash;2024, definisi, aturan menjawab), dan (2) data statis aplikasi (indikator,
+  seri, topik, FAQ). Jawaban menandai angka perkiraan dengan tanda "~" dan mengarahkan pertanyaan di
+  luar cakupan ke layanan PST/website BPS.</p>
+  <figure class="screenshot">
+    <img src="shots/konsultasi.png" alt="Konsultasi AI jawaban tren kemiskinan">
+    <figcaption>Gbr. 7.1 &mdash; Halaman Konsultasi: pertanyaan tren kemiskinan 2020&ndash;2024 dijawab dari basis pengetahuan (kartu jawaban berlabel "Si Lidya &mdash; Powered by Gemini").</figcaption>
+  </figure>
+  <ul>
+    <li><b>Jawaban lokal</b> tetap bekerja saat server AI tidak terjangkau (mesin FAQ + angka resmi).</li>
+    <li>Kartu angka menampilkan sumber resmi beserta tautannya; tombol salin jawaban tersedia.</li>
+    <li>Seksi <b>Butuh bantuan petugas?</b> terhubung ke WhatsApp layanan BPS Kota Jakarta Timur.</li>
+  </ul>
+</div>
+
+<!-- ================= 8. MOBILE ================= -->
+<div class="section">
+  <h2 class="sec">8. Akses Mobile &amp; Aplikasi APK</h2>
+  <p>Seluruh halaman responsif untuk ponsel: navigasi bawah 5 tab (Beranda, Publikasi, Peta, Tabel,
+  Tanya AI), kartu statistik menumpuk, dan tab Per Kecamatan tampil sebagai kartu per kecamatan.
+  Aplikasi juga tersedia sebagai <b>APK Android</b> (pembungkusan Capacitor) hasil build terbaru.</p>
+  <figure class="mobile">
+    <div><img src="shots/beranda_m.png" alt="Beranda mobile"><figcaption>Gbr. 8.1 &mdash; Beranda (mobile).</figcaption></div>
+    <div><img src="shots/tabel_kec_m.png" alt="Tabel kecamatan mobile"><figcaption>Gbr. 8.2 &mdash; Tab Per Kecamatan (mobile).</figcaption></div>
+    <div><img src="shots/konsultasi_m.png" alt="Konsultasi AI mobile"><figcaption>Gbr. 8.3 &mdash; Konsultasi AI (mobile).</figcaption></div>
+  </figure>
+</div>
+
+<!-- ================= 9. DATA ================= -->
+<div class="section">
+  <h2 class="sec">9. Infrastruktur Data</h2>
+  <table>
+    <tr><th>Komponen</th><th>Isi</th><th>Catatan</th></tr>
+    <tr><td><code>map/sls.geojson</code></td><td>9.782 poligon SLS + atribut kecamatan/kelurahan</td><td>Dibangun dari geojson resmi BPS</td></tr>
+    <tr><td><code>map/kecamatan.geojson</code>, <code>kelurahan.geojson</code></td><td>10 kecamatan, 65 kelurahan</td><td>Layer batas &amp; filter peta</td></tr>
+    <tr><td><code>map/values/*.json</code></td><td>Nilai per SLS: luas_km2, kekompakan, non_rt</td><td>Sumber choropleth</td></tr>
+    <tr><td><code>data/series.json</code></td><td>7 seri indikator tahunan 2020&ndash;2025</td><td>Setiap titik berlabel <b>resmi</b>/<b>dummy</b> + sumber</td></tr>
+    <tr><td><code>data/kecamatan.json</code></td><td>Profil 10 kecamatan (luas, SLS, sub-SLS)</td><td>Tab Per Kecamatan</td></tr>
+    <tr><td>Database SQLite (<code>sidlya_dev.db</code>)</td><td>Indikator utama + seed</td><td>Backend FastAPI, ekspor ke series.json</td></tr>
+    <tr><td><code>knowledge/pengetahuan_dasar.txt</code></td><td>Basis pengetahuan AI</td><td>Grounding utama jawaban Gemini</td></tr>
+    <tr><td><code>content/*.json</code></td><td>16 publikasi, 5 topik, 5 berita, 11 FAQ, kontak</td><td>Konten statis terkelola</td></tr>
+  </table>
+  <div class="note">Data bertanda <b>dummy/contoh</b> (mis. interpolasi 2020&ndash;2022 dan 2025) dipakai untuk
+  demo tampilan; sebelum publikasi luas, seluruh titik perlu diganti angka resmi BPS.</div>
+</div>
+
+<!-- ================= 10. SPESIFIKASI ================= -->
+<div class="section">
+  <h2 class="sec">10. Spesifikasi Teknis</h2>
+  <table>
+    <tr><th>Aspek</th><th>Keterangan</th></tr>
+    <tr><td>Frontend</td><td>React + TypeScript (Vite), PWA (service worker, manifest), peta MapLibre GL (WebGL)</td></tr>
+    <tr><td>Backend</td><td>FastAPI (Python), endpoint <code>/api/v1/konsultasi/ask</code> (proxy Gemini), pembaca PDF, database SQLite</td></tr>
+    <tr><td>Model AI</td><td><code>gemini-3.1-flash-lite</code> (respons &plusmn;8 detik), grounding knowledge base + data aplikasi, batas 25&nbsp; detik di sisi pengguna dengan fallback lokal</td></tr>
+    <tr><td>Keamanan kunci</td><td>API key hanya di <code>backend/.env</code>; tidak diekspos ke frontend/APK</td></tr>
+    <tr><td>Mobile</td><td>Capacitor 8 &rarr; <code>SiLidya-2.0-debug.apk</code> (&plusmn;8,1&nbsp;MB, build 27 Nov 2026)</td></tr>
+    <tr><td>Pengujian</td><td>17 uji backend lulus; build produksi frontend lulus; verifikasi fungsional peta (filter kecamatan) dan tab Per Kecamatan di browser desktop &amp; 390&nbsp;px</td></tr>
+  </table>
+</div>
+
+<!-- ================= 11. CATATAN ================= -->
+<div>
+  <h2 class="sec">11. Catatan &amp; Rekomendasi</h2>
+  <ul>
+    <li><b>Konsistensi angka:</b> IPM 2024 tercatat 84,55 pada basis pengetahuan dan 84,76 pada
+    <code>series.json</code> (turunan rilis) &mdash; perlu ditetapkan satu angka resmi sebelum publikasi.</li>
+    <li><b>Data dummy:</b> ganti seluruh titik berstatus "contoh" dengan rilis resmi BPS.</li>
+    <li><b>APK release:</b> build saat ini versi debug; untuk distribusi luas perlu signing keystore
+    dan <code>assembleRelease</code>.</li>
+    <li><b>Deploy backend:</b> layanan AI berjalan lokal; untuk publik perlu hosting + CORS produksi.</li>
+  </ul>
+  <div class="footer-note">Laporan ini dihasilkan otomatis pada 27 November 2026 dari aplikasi Si Lidya 2.0
+  versi build terbaru. Seluruh tangkapan layar (kecuali Gbr. 4.1) diambil dari aplikasi yang sedang berjalan.</div>
+</div>
+
+</body>
+</html>

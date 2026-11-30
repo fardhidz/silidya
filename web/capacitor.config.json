@@ -1,0 +1,16 @@
+{
+  "appId": "id.go.bps.jaktim.silidya",
+  "appName": "Si Lidya",
+  "webDir": "dist",
+  "backgroundColor": "#4f46e5",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "DEFAULT" }
+  }
+}

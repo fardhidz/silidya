@@ -1,0 +1,40 @@
+# Python backend
+backend/.env
+backend/.venv/
+backend/.pytest_cache/
+backend/**/__pycache__/
+backend/*.db
+backend/*.db-journal
+backend/*.sqlite
+backend/*.sqlite3
+
+# Node/web
+web/node_modules/
+web/dist/
+web/dev-dist/
+web/*.local
+web/.env.native
+
+# Android build/output
+web/android/.gradle/
+web/android/app/build/
+web/android/app/src/main/assets/public/
+web/android/app/src/main/assets/capacitor.config.json
+web/android/app/src/main/assets/capacitor.plugins.json
+web/android/app/src/main/res/xml/config.xml
+web/android/local.properties
+web/android/*.apk
+web/android/*.aab
+web/android/*.ap_
+web/android/*.dex
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/
+
+# Opsional: artefak besar/lama/screenshoot testing
+sidlya-src.zip
+web/tools/.shots/

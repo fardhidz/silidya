@@ -8,20 +8,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<script>try{if(window.self!==window.top)document.documentElement.dataset.embed='1'}catch(e){}</script>
-<style>
-html[data-embed] header{display:none}
-html[data-embed] body{position:relative}
-.embedbar{display:flex;gap:8px;align-items:center;margin:2px 0 8px}
-.embedbar .picker{flex:1;min-width:0}
-.embedbar select{width:100%}
-.embedbar #th{flex:0 0 auto}
-@media (max-width:980px){
-html[data-embed] #nv{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;background:var(--glass);border:1px solid var(--ln);border-radius:16px;padding:6px;box-shadow:var(--sh2);z-index:25}
-html[data-embed] #nv button{width:44px;height:44px;min-height:0;padding:0;flex-direction:row;justify-content:center;border-radius:12px}
-html[data-embed] #nv button span{display:none}
-html[data-embed] #nv button svg{width:22px;height:22px}}
-</style>
 <title>Peta SLS Jakarta Timur 2026 — Indeks Ekologi Satelit (RSEI)</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1663,7 +1649,6 @@ nv.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset
  gr.addEventListener('pointerup',e=>{if(y0==null)return;const d=e.clientY-y0;y0=null;
   if(Math.abs(d)<8)a.classList.toggle('tall');else if(d>50){a.classList.contains('tall')?a.classList.remove('tall'):closeS()}else if(d<-50)a.classList.add('tall')});
  gr.addEventListener('pointercancel',()=>{y0=null})});
-if(document.documentElement.dataset.embed){const ctl=document.createElement('section');ctl.innerHTML='<b>Wilayah &amp; tampilan</b><div class="embedbar"></div>';const bar=ctl.querySelector('.embedbar'),pk=document.querySelector('.picker'),th=g('th');if(pk)bar.appendChild(pk);if(th)bar.appendChild(th);const grb=L.querySelector('.grab');grb?grb.insertAdjacentElement('afterend',ctl):L.insertAdjacentElement('afterbegin',ctl)}
 g('q').closest('section').classList.add('qs');g('det').closest('section').classList.add('dsec');
 g('q').setAttribute('inputmode','search');g('q').setAttribute('enterkeyhint','search');
 g('sr').addEventListener('click',e=>{if(e.target.closest('button')&&mq.matches)setTimeout(closeS,60)});

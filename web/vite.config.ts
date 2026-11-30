@@ -36,6 +36,9 @@ export default defineConfig(({ mode }) => ({
               // Halaman peta (~4 MB, geometri SLS tertanam) terlalu besar untuk precache;
               // ia diambil saat menu Peta dibuka lalu disimpan di cache "data".
               globIgnores: ["peta/**"],
+              // Jangan biarkan service worker mengganti halaman statis ini dengan index.html
+              // aplikasi (penyebab menu Peta tampil "aplikasi di dalam aplikasi").
+              navigateFallbackDenylist: [/^\/peta\//, /^\/map\//, /^\/content\//, /^\/data\//],
               runtimeCaching: [
                 {
                   urlPattern: /\/(map|content|data|peta)\//,

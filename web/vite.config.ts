@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => ({
               globIgnores: ["peta/**"],
               // Jangan biarkan service worker mengganti halaman statis ini dengan index.html
               // aplikasi (penyebab menu Peta tampil "aplikasi di dalam aplikasi").
-              navigateFallbackDenylist: [/^\/peta\//, /^\/map\//, /^\/content\//, /^\/data\//],
+              navigateFallbackDenylist: [/^\/api\//, /^\/peta\//, /^\/map\//, /^\/content\//, /^\/data\//],
               runtimeCaching: [
                 {
                   urlPattern: /\/(map|content|data|peta)\//,

@@ -46,10 +46,48 @@ function grounding() {
   return cached;
 }
 
+// Origin yang boleh memanggil fungsi ini dari browser/WebView (selain domain situs sendiri).
+const ALLOWED_ORIGINS = [
+  "https://silidya.vercel.app", // web produksi
+  "https://localhost",          // APK Android (Capacitor, androidScheme=https)
+  "http://localhost",           // jika androidScheme diubah ke http
+  "capacitor://localhost",      // iOS
+  "https://bps3172.github.io",  // GitHub Pages (hapus jika tidak dipakai)
+];
+
+// Pembatas laju sederhana per IP (best-effort: memori per instance serverless, bukan jaminan).
+const WINDOW_MS = 60_000;
+const MAX_PER_WINDOW = 10;
+const hits = new Map();
+function limited(ip) {
+  const now = Date.now();
+  const arr = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  arr.push(now);
+  hits.set(ip, arr);
+  if (hits.size > 5000) hits.clear();
+  return arr.length > MAX_PER_WINDOW;
+}
+
 const fail = (res, status, code, message) =>
   res.status(status).json({ error: { code, message, details: [] } });
 
 export default async function handler(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Max-Age", "86400");
+  if (req.method === "OPTIONS") return res.status(204).end(); // preflight
+
+  const ip = String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim() || "unknown";
+  if (req.method === "POST" && limited(ip)) {
+    res.setHeader("Retry-After", "60");
+    return fail(res, 429, "RATE_LIMITED", "Terlalu banyak permintaan. Coba lagi sebentar lagi.");
+  }
+
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return fail(res, 405, "METHOD_NOT_ALLOWED", "Gunakan metode POST.");

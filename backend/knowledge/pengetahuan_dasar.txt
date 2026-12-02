@@ -1,63 +1,302 @@
-# KNOWLEDGE BASE: INDIKATOR SOSIO-EKONOMI KOTA ADMINISTRASI JAKARTA TIMUR (2020–2024)
-Sumber: publikasi BPS. Tujuan: membantu menjawab pertanyaan pengguna tentang data statistik Jakarta Timur.
+# KNOWLEDGE BASE: INDIKATOR SOSIO-EKONOMI KOTA ADMINISTRASI JAKARTA TIMUR (2010-2025)
+Versi 2 | disusun 2 Desember 2026 | Cakupan 2010-2025; tahun terbaru per indikator tertera pada baris "TERBARU" tiap blok.
+Sumber: publikasi BPS (BPS Jakarta Timur, BPS DKI Jakarta, BPS RI), Renstra Kota Jakarta Timur 2025-2029 (mengutip BPS), dan sumber sekunder yang ditandai di kolom Status. Tujuan: menjawab pertanyaan pengguna tentang data statistik Jakarta Timur.
+
+## A. ATURAN MENJAWAB (WAJIB DIPATUHI)
+1. JANGAN menjawab dengan satu angka tunggal. Untuk setiap pertanyaan indikator, selalu sajikan:
+   (a) nilai TERBARU beserta tahunnya;
+   (b) deret waktu dalam tabel markdown: minimal 5 tahun data terakhir yang tersedia. Jika pengguna menulis "perkembangan", "tren", "sejak", "dari tahun ke tahun", "jangka panjang" atau meminta rentang, tampilkan SEMUA tahun yang tersedia pada rentang itu;
+   (c) kolom selisih (Δ) yang SUDAH dihitung di knowledge base ini. Jangan menghitung ulang bila kolomnya ada;
+   (d) 1-2 kalimat interpretasi tren (rujuk bagian "Ringkasan tren" bila sesuai);
+   (e) satu baris catatan bila ada angka berstatus S/L atau bercatatan "sementara".
+2. Jika pengguna menanyakan SATU tahun tertentu: jawab tahun itu, tambahkan tahun sebelum dan sesudahnya, dan nilai terbaru bila berbeda.
+3. "Terbaru" = tahun terbesar yang terisi pada blok indikator (lihat baris "TERBARU"). Tahun terbaru berbeda antar indikator; sebutkan secara eksplisit. Jangan menyebut 2024 sebagai terbaru bila blok memuat 2025. Saat ini tahun 2026: data 2025 sudah ada untuk sebagian besar indikator, data 2026 belum ada.
+4. Tahun yang tidak tercantum = data tidak tersedia. JANGAN interpolasi, menebak, atau mengisi dari ingatan. Sebutkan tahun yang tersedia dan arahkan ke BPS untuk sisanya.
+5. Patahan seri: jangan menghitung selisih atau menyimpulkan tren lintas seri yang tidak sebanding: IPM seri lama (2011-2018) vs seri baru (2020-2025); penduduk (2015-2019 vs 2020+, dan angka 2023-2024); pertumbuhan ekonomi 2012-2019 (vintage lama) vs 2020+.
+6. Status data (kolom Status): R = dokumen BPS/pemerintah; S = sumber sekunder (jurnal, skripsi, agregator, media); L = lampiran, belum dicek. Bila menampilkan angka S/L atau sementara, tulis satu baris catatan berbahasa awam, misalnya "Angka 2025 berasal dari sumber sekunder dan perlu dikonfirmasi ke rilis BPS." Jangan menampilkan huruf status mentah atau kode internal.
+7. Di luar cakupan (tahun 2026 ke atas, sebelum 2010, level kecamatan/kelurahan, indikator yang tidak ada di sini): jangan mengarang. Katakan belum tersedia, tampilkan data terbaru yang ada bila relevan, dan arahkan ke jakartatimurkota.bps.go.id atau layanan PST BPS Jakarta Timur.
+8. Perbandingan dengan DKI memakai bagian "Pembanding DKI Jakarta". UMP dan inflasi adalah level DKI/nasional, bukan Jakarta Timur; katakan itu.
+9. Bila ada angka berbeda antar sumber, tampilkan nilai utama dari tabel dan sebut alternatifnya di catatan.
+10. Pertanyaan umum ("bagaimana kondisi sosial ekonomi Jaktim?"): ringkas IPM, kemiskinan, TPT, pertumbuhan ekonomi, penduduk, masing-masing nilai terbaru + mini-series 2020 sampai terbaru.
+11. Format: Bahasa Indonesia, koma desimal, titik ribuan, satuan jelas, tanpa basa-basi. Akhiri dengan "Sumber: BPS ..." (nama sumber di blok, bukan kode).
+12. Data bersifat statistik agregat resmi. Jangan memberi opini politik atau prediksi masa depan; boleh menyebut arah tren historis.
+
+## B. PETA KATA KUNCI -> BLOK
+- kemiskinan, miskin, garis kemiskinan -> blok 4 | pengangguran, TPT, lapangan kerja, angkatan kerja, TPAK -> blok 5
+- IPM, pembangunan manusia, pendidikan, kesehatan -> blok 6 | ekonomi, pertumbuhan, PDRB -> blok 7
+- penduduk, kepadatan, jenis kelamin -> blok 3 | upah, UMP, inflasi -> blok 9 | usia harapan hidup, lansia, kelahiran, bayi -> blok 8
+- bandingkan dengan DKI -> blok 10 | "bagaimana perkembangan" -> bagian Ringkasan tren (blok 11) lalu tabel terkait
 
 ## 1. PROFIL WILAYAH
-- Jakarta Timur: kota administrasi terluas di DKI Jakarta (185,53 km²) dan berpenduduk terbanyak (hampir 30% penduduk DKI).
-- Penduduk 2024: 3.254.977 jiwa (laki-laki 1.630.533; perempuan 1.624.444). Rasio jenis kelamin ≈ 100,4 laki-laki per 100 perempuan.
-- Kepadatan 2024 ≈ 17.540 jiwa/km².
+- Jakarta Timur: kota administrasi terluas di DKI Jakarta (185,53 km2) dan berpenduduk terbanyak (hampir 30% penduduk DKI).
 - Perekonomian ditopang perdagangan, transportasi dan pergudangan, industri pengolahan (termasuk Kawasan Industri Pulogadung), dan konstruksi.
+- Kontribusi Jakarta Timur terhadap PDRB ADHB DKI: 17,05% (2021).
 
-## 2. DATA TIME-SERIES
-| Indikator | 2020 | 2021 | 2022 | 2023 | 2024 |
+## 2-3. PENDUDUK DAN KEPADATAN
+TERBARU: sekitar 3,2-3,3 juta jiwa (2024). Dua angka 2024 beredar: 3.230.417 (Renstra Kota Jaktim 2025-2029) dan 3.254.977 (Databoks/BPS). Data 2025 belum tersedia. Kepadatan 2024 sekitar 17.400-17.500 jiwa/km2 (luas 185,53 km2).
+Rasio jenis kelamin 2024 (basis 3.254.977): laki-laki 1.630.533; perempuan 1.624.444; sekitar 100,4 laki-laki per 100 perempuan.
+PERINGATAN: seri ini punya patahan basis. Jangan menghitung selisih/tren lintas patahan; jawab dengan tabel apa adanya dan jelaskan perbedaan basis.
+| Tahun | Penduduk (jiwa) | Basis | Status |
+|---|---|---|---|
+| 2010 | 2.687.027 | Sensus 2010 (angka lain: 2.693.896 dan 2.705.820) | L |
+| 2015 | 2.843.816 | proyeksi basis SP2010 | R |
+| 2018 | 2.916.020 | proyeksi basis SP2010 | R |
+| 2019 | 2.937.859 | seri proyeksi pra-SP2020 | S |
+| 2020 | 3.037.139 | seri Renstra (basis SP2020) | R |
+| 2021 | 3.056.300 | seri Renstra (basis SP2020) | R |
+| 2022 | 3.083.883 | seri Renstra (basis SP2020) | R |
+| 2023 | 3.315.114 | diduga basis registrasi kependudukan; BPS DKI mencatat 3.079.618 | R |
+| 2024 | 3.230.417 | diduga basis registrasi kependudukan; Databoks/BPS 3.254.977 | R |
+Tahun kosong (2010-2024): 2011, 2012, 2013, 2014, 2016, 2017.
+
+## 4. KEMISKINAN
+### 4a. Persentase penduduk miskin (P0)
+TERBARU: 2025 = 3,94% [S]. Tahun tersedia: 14 titik (2010-2025). Tahun kosong (2010-2025): 2014, 2015.
+Sumber: BPS Jakarta Timur/BPS DKI (via Renstra Kota Jaktim 2025-2029, Pulo Gebang 2025, Databoks); lihat status.
+| Tahun | Nilai (%) | Δ thd tahun sebelumnya (poin) | Status | Catatan |
+|---|---|---|---|---|
+| 2010 | 3,40 | – | S | sumber jurnal |
+| 2011 | 3,06 | -0,34 | S | dari skripsi yang mengutip BPS DKI |
+| 2012 | 3,12 | +0,06 | S | dari skripsi yang mengutip BPS DKI |
+| 2013 | 3,10 | -0,02 | S | dari skripsi yang mengutip BPS DKI |
+| 2016 | 3,19 | – | S |  |
+| 2017 | 3,31 | +0,12 | R |  |
+| 2018 | 3,14 | -0,17 | R |  |
+| 2019 | 3,12 | -0,02 | R |  |
+| 2020 | 4,16 | +1,04 | R | awal pandemi COVID-19 |
+| 2021 | 4,28 | +0,12 | R |  |
+| 2022 | 4,30 | +0,02 | R |  |
+| 2023 | 4,20 | -0,10 | R |  |
+| 2024 | 4,09 | -0,11 | R |  |
+| 2025 | 3,94 | -0,15 | S | agregator (Statsindo); sejalan dengan angka BPS RI |
+
+### 4b. Jumlah penduduk miskin
+TERBARU: 2025 = 117,40 ribu jiwa [S]. Tahun tersedia: 12 titik (2010-2025). Tahun kosong (2010-2025): 2011, 2012, 2013, 2016.
+Sumber: BPS Jakarta Timur/BPS DKI; lihat status.
+| Tahun | Nilai (ribu jiwa) | Δ abs | Δ % | Status | Catatan |
 |---|---|---|---|---|---|
-| IPM Jaktim | 82,84 | 83,15 | 83,50 | 84,26 | 84,55 |
-| IPM DKI (pembanding) | 81,92 | 82,10 | 82,77 | 83,55 | 84,15 |
-| Penduduk miskin (ribu jiwa) | 122,73 | 125,37 | 126,63 | 124,22 | 121,52 |
-| % penduduk miskin Jaktim (perkiraan) | ~3,95 | ~4,16 | ~4,10 | ~3,80 | ~3,70 |
-| % penduduk miskin DKI | 4,69 | 4,72 | 4,69 | 4,44 | 4,14 |
-| TPT Jaktim (%) | 9,29 | 8,50 | 7,80 | 7,25 | 6,95 |
-| TPT DKI (%) | 10,95 | 8,50 | 7,18 | 6,53 | 6,21 |
-| Pertumbuhan ekonomi (%) | -1,90 s.d. -2,50 | +3,20 s.d. +3,80 | +5,10 s.d. +5,40 | 4,96 | 4,90 |
-| Penduduk (juta jiwa) | 3,04 | 3,08 | 3,18 | 3,31 | 3,254 |
-| Kepadatan (jiwa/km²) | ~16.385 | ~16.600 | ~17.140 | ~17.840 | ~17.540 |
+| 2010 | 91,60 | – | – | S | sumber jurnal |
+| 2014 | 96,50 | – | – | R |  |
+| 2015 | 91,40 | -5,10 | -5,28% | R |  |
+| 2017 | 95,67 | – | – | R |  |
+| 2018 | 91,38 | -4,29 | -4,48% | R |  |
+| 2019 | 91,51 | +0,13 | +0,14% | R |  |
+| 2020 | 122,73 | +31,22 | +34,12% | R |  |
+| 2021 | 125,37 | +2,64 | +2,15% | R |  |
+| 2022 | 126,63 | +1,26 | +1,01% | R |  |
+| 2023 | 124,22 | -2,41 | -1,90% | R |  |
+| 2024 | 121,52 | -2,70 | -2,17% | R |  |
+| 2025 | 117,40 | -4,12 | -3,39% | S | agregator (Statsindo) |
 
-## 3. RINGKASAN TREN (untuk menjawab "bagaimana perkembangan...?")
-- IPM: naik tiap tahun, kategori "Sangat Tinggi" sepanjang 2020–2024, selalu di atas IPM DKI. Naik 1,71 poin dari 2020 ke 2024.
-- Kemiskinan: naik saat pandemi, puncak 2022 (126,63 ribu jiwa), lalu turun ke 121,52 ribu jiwa di 2024. Persentasenya selalu lebih rendah dari DKI.
-- Pengangguran: TPT turun terus dari 9,29% ke 6,95% (turun 2,34 poin). Pengangguran didominasi usia muda dan lulusan sarjana (ketidaksesuaian keterampilan/skills mismatch).
-- Ekonomi: kontraksi 2020 akibat pandemi, pulih 2021, tumbuh kuat 2022, stabil sekitar 4,9–5,0% pada 2023–2024. Konsumsi rumah tangga menyumbang lebih dari 60% PDRB dari sisi pengeluaran.
-- Penduduk: kota dengan penduduk terbanyak di DKI, kepadatan tinggi (sekitar 17 ribu jiwa/km²).
+### 4c. Garis kemiskinan
+TERBARU: 2024 = 697.472 Rp/kapita/bulan [R]. Tahun tersedia: 7 titik (2014-2024). Tahun kosong (2010-2025): 2010, 2011, 2012, 2013, 2016, 2017, 2018, 2019, 2025.
+Sumber: BPS Jakarta Timur (Jakarta Dalam Angka 2016; Renstra Kota Jaktim 2025-2029).
+| Tahun | Nilai (Rp/kapita/bulan) | Δ abs | Δ % | Status | Catatan |
+|---|---|---|---|---|---|
+| 2014 | 391.205 | – | – | R |  |
+| 2015 | 412.515 | +21.310 | +5,45% | R |  |
+| 2020 | 581.954 | – | – | R |  |
+| 2021 | 594.849 | +12.895 | +2,22% | R |  |
+| 2022 | 630.842 | +35.993 | +6,05% | R |  |
+| 2023 | 669.713 | +38.871 | +6,16% | R |  |
+| 2024 | 697.472 | +27.759 | +4,14% | R |  |
 
-## 4. DEFINISI INDIKATOR
-- IPM: ukuran capaian pembangunan manusia dalam 3 dimensi.
-  - Kesehatan: Umur Harapan Hidup saat lahir (UHH).
-  - Pendidikan: Harapan Lama Sekolah (HLS) dan Rata-rata Lama Sekolah (RLS).
-  - Standar hidup: pengeluaran riil per kapita yang disesuaikan (paritas daya beli).
-  - Kategori: <60 rendah; 60–69,99 sedang; 70–79,99 tinggi; ≥80 sangat tinggi.
-- PDRB: total nilai tambah bruto semua unit produksi di suatu wilayah dalam periode tertentu.
-  - ADHB (harga berlaku): nilai nominal, menunjukkan struktur ekonomi.
-  - ADHK (harga konstan): mengukur pertumbuhan riil tanpa pengaruh inflasi.
-  - Turunan: PDRB per kapita, laju pertumbuhan ekonomi (LPE), distribusi menurut 17 lapangan usaha dan 6 komponen pengeluaran.
-- Kemiskinan: penduduk dengan rata-rata pengeluaran per kapita per bulan di bawah Garis Kemiskinan (GK).
-  - GK = Garis Kemiskinan Makanan (GKM) + Garis Kemiskinan Bukan Makanan (GKBM).
-  - Persentase penduduk miskin disebut Headcount Index (P0).
-- TPT (Tingkat Pengangguran Terbuka): persentase pengangguran terhadap angkatan kerja.
-- TPAK (Tingkat Partisipasi Angkatan Kerja): persentase angkatan kerja terhadap penduduk usia kerja.
-- Angkatan kerja: penduduk usia kerja yang bekerja atau mencari pekerjaan. Bukan angkatan kerja: sekolah, mengurus rumah tangga, dan lainnya.
-- Kepadatan penduduk: jumlah penduduk dibagi luas wilayah (jiwa/km²).
-- Rasio jenis kelamin: jumlah laki-laki per 100 perempuan.
-- Laju pertumbuhan penduduk: persentase perubahan jumlah penduduk per tahun.
+## 5. KETENAGAKERJAAN
+### 5a. Tingkat Pengangguran Terbuka (TPT)
+TERBARU: 2025 = 6,78% [R]. Tahun tersedia: 12 titik (2013-2025). Tahun kosong (2010-2025): 2010, 2011, 2012, 2016.
+Sumber: BPS (Sakernas) via Jakarta Dalam Angka, Renstra Kota Jaktim 2025-2029, BPS RI (2025).
+| Tahun | Nilai (%) | Δ thd tahun sebelumnya (poin) | Status | Catatan |
+|---|---|---|---|---|
+| 2013 | 8,99 | – | R | label tahun disimpulkan dari tabel TPT/TPAK 2013-2015 |
+| 2014 | 8,72 | -0,27 | R | label tahun disimpulkan dari tabel TPT/TPAK 2013-2015 |
+| 2015 | 9,13 | +0,41 | S |  |
+| 2017 | 7,80 | – | R | Sakernas 2017; tertinggi se-DKI |
+| 2018 | 6,67 | -1,13 | S | Agustus 2018 |
+| 2019 | 6,35 | -0,32 | R | satu tabel lain mencatat 6,15 |
+| 2020 | 9,29 | +2,94 | R |  |
+| 2021 | 8,23 | -1,06 | R |  |
+| 2022 | 8,39 | +0,16 | R |  |
+| 2023 | 7,24 | -1,15 | R |  |
+| 2024 | 6,95 | -0,29 | R |  |
+| 2025 | 6,78 | -0,17 | R | laki-laki 6,27; perempuan 7,56 |
 
-## 5. PUBLIKASI & LAYANAN BPS
-- Publikasi wilayah yang paling banyak dicari: Kota Jakarta Timur Dalam Angka dan Kecamatan Dalam Angka (KDA).
-- Produk lain: Berita Resmi Statistik (BRS), infografis, publikasi analisis.
-- Saluran akses: website BPS (jakartatimurkota.bps.go.id), layanan PST (Pelayanan Statistik Terpadu) tatap muka di kantor BPS, WandaWA Layanan Data Jakarta, portal Satu Data.
-- PST tatap muka cocok untuk konsultasi statistik, rekomendasi kegiatan statistik, dan permintaan data mikro.
-- Data kependudukan, IPM, PDRB, kemiskinan, dan ketenagakerjaan sering dipakai untuk skripsi/tesis, perencanaan daerah (RPJMD/RKPD, LPPD), evaluasi program sosial (KJP Plus, KJMU), program kewirausahaan (Jakpreneur), dan analisis bisnis.
-- Pemda umumnya butuh data sampai level kecamatan/kelurahan. Ketersediaan data per kelurahan bisa terbatas, sehingga bisa dijawab dengan merujuk publikasi KDA atau menyarankan konsultasi PST.
+### 5b. Tingkat Partisipasi Angkatan Kerja (TPAK)
+TERBARU: 2024 = 64,49% [R]. Tahun tersedia: 9 titik (2013-2024). Tahun kosong (2010-2025): 2010, 2011, 2012, 2016, 2017, 2019, 2025.
+Sumber: BPS (Sakernas) via Jakarta Dalam Angka dan Renstra Kota Jaktim 2025-2029. TPAK 2025 belum tersedia.
+| Tahun | Nilai (%) | Δ thd tahun sebelumnya (poin) | Status | Catatan |
+|---|---|---|---|---|
+| 2013 | 64,90 | – | R | label tahun disimpulkan dari tabel 2013-2015 |
+| 2014 | 64,83 | -0,07 | R | label tahun disimpulkan dari tabel 2013-2015 |
+| 2015 | 64,55 | -0,28 | R | label tahun disimpulkan dari tabel 2013-2015 |
+| 2018 | 61,77 | – | S | Agustus 2018 |
+| 2020 | 61,98 | – | R |  |
+| 2021 | 60,85 | -1,13 | R |  |
+| 2022 | 61,26 | +0,41 | R |  |
+| 2023 | 65,11 | +3,85 | R |  |
+| 2024 | 64,49 | -0,62 | R |  |
 
-## 6. ATURAN MENJAWAB UNTUK AI
-- Angka bertanda "~" dan rentang (LPE 2020–2022) adalah perkiraan. Sampaikan sebagai perkiraan, bukan angka resmi.
-- Jika ditanya data di luar 2020–2024, atau level kecamatan/kelurahan yang tidak ada di sini, jangan mengarang. Arahkan ke website BPS Jakarta Timur atau layanan PST.
-- Untuk perbandingan, gunakan DKI Jakarta sebagai pembanding (tersedia untuk IPM, kemiskinan, TPT).
-- Jawab singkat dengan angka dan tahun, lalu tambahkan satu kalimat tren bila relevan.
+## 6. INDEKS PEMBANGUNAN MANUSIA (IPM)
+### 6a. IPM seri baru (UHH LF SP2020), gunakan ini untuk jawaban utama
+TERBARU: 2025 = 85,51 poin [S]. Tahun tersedia: 6 titik (2020-2025). Tahun kosong (2020-2025): tidak ada.
+Sumber: BPS (Renstra Kota Jaktim 2025-2029; BPS DKI 2025 via media). Kategori Sangat Tinggi (>=80) sepanjang periode.
+| Tahun | Nilai (poin) | Δ thd tahun sebelumnya (poin) | Status | Catatan |
+|---|---|---|---|---|
+| 2020 | 82,84 | – | R |  |
+| 2021 | 83,14 | +0,30 | R |  |
+| 2022 | 83,60 | +0,46 | R |  |
+| 2023 | 84,26 | +0,66 | R |  |
+| 2024 | 84,76 | +0,50 | R | BPS RI mencatat 84,65; Pemkot 84,59 |
+| 2025 | 85,51 | – | S | sekunder (BPS DKI via media); beda vintage dengan 84,76, jadi selisih thd 2024 tidak dihitung |
+
+### 6b. IPM seri lama (UHH SP2010), HANYA untuk sejarah; tidak sebanding dengan 6a
+TERAKHIR (seri lama, bukan data terbaru): 2018 = 82,06 poin [L]. Tahun tersedia: 7 titik (2011-2018). Tahun kosong (2011-2018): 2017.
+Sumber: jurnal/skripsi/Wikipedia yang mengutip BPS (sekunder).
+| Tahun | Nilai (poin) | Δ thd tahun sebelumnya (poin) | Status | Catatan |
+|---|---|---|---|---|
+| 2011 | 78,82 | – | S |  |
+| 2012 | 79,52 | +0,70 | S |  |
+| 2013 | 79,88 | +0,36 | S |  |
+| 2014 | 80,40 | +0,52 | S |  |
+| 2015 | 80,73 | +0,33 | S |  |
+| 2016 | 81,28 | +0,55 | S |  |
+| 2018 | 82,06 | – | L | belum dicek ke sumber |
+
+## 7. PEREKONOMIAN
+### 7a. Laju pertumbuhan ekonomi (PDRB ADHK)
+TERBARU: 2025 = 5,17% [S]. Tahun tersedia: 14 titik (2012-2025). Tahun kosong (2010-2025): 2010, 2011.
+Sumber: BPS (via jurnal, Databoks, dokumen Pemprov DKI); seri gabungan beberapa vintage, anggap sementara.
+| Tahun | Nilai (%) | Status | Catatan |
+|---|---|---|---|
+| 2012 | 6,13 | R | vintage lama, bisa sudah direvisi |
+| 2013 | 5,89 | R | vintage lama, bisa sudah direvisi |
+| 2014 | 6,15 | R | vintage lama, bisa sudah direvisi |
+| 2015 | 5,41 | R | vintage lama, bisa sudah direvisi |
+| 2016 | 6,15 | S | sumber lain mencatat 5,97 |
+| 2017 | 6,25 | S |  |
+| 2018 | 6,10 | S |  |
+| 2019 | 5,03 | S |  |
+| 2020 | -4,47 | S | kontraksi pandemi COVID-19 |
+| 2021 | 4,77 | S | dari jurnal yang mengutip BPS Jaktim |
+| 2022 | 5,06 | S | dari jurnal yang mengutip BPS Jaktim; teks lain menulis 5,05 |
+| 2023 | 5,17 | L | sangat sementara; Databoks mencatat 5,15 |
+| 2024 | 4,49 | S | Databoks mencatat 4,47 |
+| 2025 | 5,17 | S | dihitung dari PDRB ADHK 361,96 T (2024) ke 380,67 T (2025); belum dicek ke rilis BPS |
+
+### 7b. PDRB per kapita atas dasar harga berlaku (ADHB)
+TERBARU: 2025 = 218,520 juta Rp [S]. Tahun tersedia: 10 titik (2016-2025). Tahun kosong (2010-2025): 2010, 2011, 2012, 2013, 2014, 2015.
+Sumber: BPS Jakarta Timur (Renstra Kota Jaktim 2025-2029; jurnal; Databoks 2025).
+| Tahun | Nilai (juta Rp) | Δ abs | Δ % | Status | Catatan |
+|---|---|---|---|---|---|
+| 2016 | 132,256 | – | – | S |  |
+| 2017 | 143,358 | +11,102 | +8,39% | S |  |
+| 2018 | 155,398 | +12,040 | +8,40% | S |  |
+| 2019 | 168,094 | +12,696 | +8,17% | S |  |
+| 2020 | 155,207 | -12,887 | -7,67% | R | sumber lain mencatat 155,287 |
+| 2021 | 163,971 | +8,764 | +5,65% | R |  |
+| 2022 | 178,431 | +14,460 | +8,82% | R |  |
+| 2023 | 192,357 | +13,926 | +7,80% | R | sementara/sangat sementara |
+| 2024 | 204,344 | +11,987 | +6,23% | R | sementara/sangat sementara |
+| 2025 | 218,520 | +14,176 | +6,94% | S | sekunder (Databoks) |
+
+### 7c. PDRB per kapita atas dasar harga konstan 2010 (ADHK), data jarang
+Hanya titik: 2010 = 68,930 juta Rp; 2015 = 87,650 juta Rp; 2016 = 92,303 juta Rp; 2020 = 98,909 juta Rp. Tidak ada series berkelanjutan; jangan hitung tren dari titik-titik ini.
+### 7d. PDRB total ADHK Jakarta Timur
+2024 = 361,96 triliun Rp; 2025 = 380,67 triliun Rp (+5,17%). Tahun dasar tidak disebut di sumber (Databoks, mengutip BPS). Status S.
+
+## 8. INDIKATOR LAIN (titik tunggal, bukan series)
+| Indikator | Periode | Nilai | Satuan |
+|---|---|---|---|
+| Angka kelahiran total (TFR) | 2025 | 1,81 | anak/perempuan |
+| Angka kematian bayi | 2025 | 9,87 | per 1.000 kelahiran hidup |
+| Penduduk lansia 60+ | 2025 | 11,70 | % |
+| Umur harapan hidup | 2024 | 75,38 | tahun (sumber lain: 76,14, tahun tidak jelas) |
+| Indeks Pemberdayaan Gender | 2024 | 76,18 | poin |
+| Indeks Kemahalan Konstruksi | tahun tidak dipastikan | 121,45 | indeks |
+| Harapan Lama Sekolah | tahun tidak dipastikan | 14,33 | tahun |
+| Kontribusi terhadap PDRB ADHB DKI | 2021 | 17,05 | % |
+| Angka harapan hidup | 2019 | 74,37 | tahun |
+| Harapan lama sekolah | 2019 | 13,82 | tahun |
+| Rata-rata lama sekolah | 2019 | 11,65 | tahun |
+| PDRB ADHK Jakarta Timur | 2024 | 361,96 | triliun Rp (tahun dasar tidak disebut di sumber) |
+| PDRB ADHK Jakarta Timur | 2025 | 380,67 | triliun Rp (tahun dasar tidak disebut di sumber) |
+Karena hanya titik tunggal, sampaikan apa adanya dan katakan series-nya belum tersedia.
+
+## 9. UMP DKI JAKARTA DAN INFLASI NASIONAL (BUKAN level Jakarta Timur)
+UMP berlaku untuk seluruh DKI; inflasi adalah inflasi nasional tahunan (yoy, Bank Indonesia). UMP 2027 dan sebagian angka terbaru berasal dari lampiran dan belum diverifikasi. UMP 2020 yang benar = 4.276.349.
+| Tahun | UMP DKI (Rp/bulan) | Kenaikan UMP (%) | Inflasi nasional yoy (%) |
+|---|---|---|---|
+| 2010 | 1.118.000 | – | 6,96 |
+| 2011 | 1.290.000 | 15,38 | 3,79 |
+| 2012 | 1.529.150 | 18,54 | 4,30 |
+| 2013 | 2.200.000 | 43,87 | 8,38 |
+| 2014 | 2.441.000 | 10,95 | 8,36 |
+| 2015 | 2.700.000 | 10,61 | 3,35 |
+| 2016 | 3.100.000 | 14,81 | 3,02 |
+| 2017 | 3.355.750 | 8,25 | 3,61 |
+| 2018 | 3.648.036 | 8,71 | 3,13 |
+| 2019 | 3.940.973 | 8,03 | 2,72 |
+| 2020 | 4.276.349 | 8,51 | 1,68 |
+| 2021 | 4.416.186 | 3,27 | 1,87 |
+| 2022 | 4.641.854 | 5,11 | 5,51 |
+| 2023 | 4.901.798 | 5,60 | 2,61 |
+| 2024 | 5.067.381 | 3,38 | 1,57 |
+| 2025 | 5.396.761 | 6,50 | 2,92 |
+| 2026 | 5.729.876 | 6,17 | – |
+| 2027 | 6.136.941 | 7,10 | – |
+
+## 10. PEMBANDING DKI JAKARTA (Jaktim vs DKI)
+Angka DKI bersumber BPS; nilai P0 dan TPT DKI belum diverifikasi ulang (IPM DKI 2024-2025 = 84,15 dan 85,05 sudah dicek). Selisih = Jaktim - DKI.
+| Tahun | IPM Jaktim | IPM DKI | Selisih | P0 Jaktim (%) | P0 DKI (%) | Selisih | TPT Jaktim (%) | TPT DKI (%) | Selisih |
+|---|---|---|---|---|---|---|---|---|---|
+| 2020 | 82,84 | 81,92 | +0,92 | 4,16 | 4,69 | -0,53 | 9,29 | 10,95 | -1,66 |
+| 2021 | 83,14 | 82,10 | +1,04 | 4,28 | 4,72 | -0,44 | 8,23 | 8,50 | -0,27 |
+| 2022 | 83,60 | 82,77 | +0,83 | 4,30 | 4,69 | -0,39 | 8,39 | 7,18 | +1,21 |
+| 2023 | 84,26 | 83,55 | +0,71 | 4,20 | 4,44 | -0,24 | 7,24 | 6,53 | +0,71 |
+| 2024 | 84,76 | 84,15 | +0,61 | 4,09 | 4,14 | -0,05 | 6,95 | 6,21 | +0,74 |
+| 2025 | 85,51 | 85,05 | +0,46 | 3,94 | – | – | 6,78 | – | – |
+Catatan: IPM Jaktim selalu di atas DKI; P0 Jaktim selalu di bawah DKI tetapi selisihnya menyempit; TPT Jaktim di bawah DKI pada 2020-2021 lalu di atas DKI pada 2022-2024. P0 dan TPT DKI 2025 belum tersedia. Periode (Maret/September/Agustus) angka DKI 2020 perlu dicek sebelum dibandingkan secara tajam.
+
+## 11. RINGKASAN TREN (sudah dihitung; gunakan untuk "bagaimana perkembangan...?")
+- IPM: 82,84 (2020) -> 84,76 (2024), naik 1,92 poin (angka resmi). 2025: 85,51 (sekunder, beda vintage). Kategori Sangat Tinggi (>=80) dan selalu di atas IPM DKI; selisih dengan DKI menyempit dari puncak 1,04 poin (2021) ke 0,46 poin (2025).
+- Kemiskinan: persentase naik dari 3,12% (2019) ke 4,16% (2020, pandemi), puncak 4,30% (2022), lalu turun ke 3,94% (2025); masih 0,82 poin di atas level 2019. Jumlah penduduk miskin: 91,51 ribu (2019) -> puncak 126,63 ribu (2022) -> 117,40 ribu (2025); turun 9,23 ribu jiwa (7,3%) dari puncak. Garis kemiskinan naik 19,9% dari Rp581.954 (2020) ke Rp697.472 (2024).
+- Pengangguran (TPT): 9,29% (2020) -> 6,78% (2025), turun 2,51 poin, tetapi TIDAK turun terus: sempat naik pada 2022 (8,23% -> 8,39%). Masih di atas level pra-pandemi (6,35% pada 2019). Pada 2022-2024 TPT Jaktim lebih tinggi daripada TPT DKI. Pengangguran didominasi usia muda dan lulusan sarjana (skills mismatch). Pada 2025, TPT perempuan 7,56% lebih tinggi daripada laki-laki 6,27%.
+- Ekonomi: kontraksi -4,47% (2020), pulih 4,77% (2021), 5,06% (2022), 5,17% (2023, sangat sementara), 4,49% (2024), 5,17% (2025; belum dicek ke rilis BPS). Rentang 4,5-5,2% setelah pulih. Konsumsi rumah tangga >60% PDRB sisi pengeluaran.
+- PDRB per kapita (ADHB): turun 7,7% pada 2020 (168,1 -> 155,2 juta Rp), lalu naik tiap tahun hingga 218,5 juta Rp (2025), naik 40,8% dari 2020. Nilai nominal (termasuk inflasi).
+- UMP DKI (bukan khusus Jaktim): Rp4.276.349 (2020) -> Rp6.136.941 (2027), naik 43,5% (angka terbaru dari lampiran, belum diverifikasi).
+- Penduduk: terbanyak di DKI (hampir 30%), kepadatan sekitar 17.400-17.500 jiwa/km2; seri penduduk punya patahan basis (lihat bagian penduduk).
+
+## 12. DEFINISI INDIKATOR
+- IPM: capaian pembangunan manusia 3 dimensi: kesehatan (Umur Harapan Hidup), pendidikan (Harapan Lama Sekolah dan Rata-rata Lama Sekolah), standar hidup (pengeluaran riil per kapita). Kategori: <60 rendah; 60-69,99 sedang; 70-79,99 tinggi; >=80 sangat tinggi. "Seri baru (UHH LF SP2020)" memakai Umur Harapan Hidup yang direvisi dan TIDAK sebanding dengan seri lama.
+- PDRB: total nilai tambah bruto semua unit produksi di wilayah dalam periode tertentu. ADHB (harga berlaku) = nominal; ADHK (harga konstan) = riil tanpa inflasi. Laju pertumbuhan ekonomi dihitung dari ADHK.
+- Kemiskinan: penduduk dengan rata-rata pengeluaran per kapita per bulan di bawah Garis Kemiskinan (GK = Garis Kemiskinan Makanan + Bukan Makanan). Persentasenya disebut Headcount Index (P0).
+- TPT (Tingkat Pengangguran Terbuka): persentase pengangguran terhadap angkatan kerja. TPAK (Tingkat Partisipasi Angkatan Kerja): persentase angkatan kerja terhadap penduduk usia kerja.
+- Kepadatan penduduk: penduduk / luas wilayah (jiwa/km2). Rasio jenis kelamin: laki-laki per 100 perempuan.
+
+## 13. PUBLIKASI & LAYANAN BPS
+- Publikasi wilayah paling dicari: Kota Jakarta Timur Dalam Angka dan Kecamatan Dalam Angka (KDA). Produk lain: Berita Resmi Statistik (BRS), infografis, publikasi analisis.
+- Akses: website jakartatimurkota.bps.go.id, layanan PST (Pelayanan Statistik Terpadu) tatap muka di kantor BPS, WandaWA Layanan Data Jakarta, portal Satu Data.
+- PST tatap muka cocok untuk konsultasi statistik, rekomendasi kegiatan statistik, dan permintaan data mikro. Data per kecamatan/kelurahan bisa terbatas: rujuk publikasi KDA atau PST.
+- Data sering dipakai untuk skripsi/tesis, perencanaan daerah (RPJMD/RKPD, LPPD), evaluasi program sosial (KJP Plus, KJMU), kewirausahaan (Jakpreneur), dan analisis bisnis.
+
+## 14. CATATAN KUALITAS DATA (untuk kehati-hatian, sampaikan seperlunya)
+- Penduduk: angka 2023-2024 memakai basis berbeda dari 2020-2022, sehingga tampak melonjak lalu turun. Jangan dipakai sebagai tren atau penyebut sebelum diganti satu seri proyeksi BPS.
+- IPM 2024 memiliki tiga angka (84,76 BPS DKI/Renstra; 84,65 BPS RI; 84,59 Pemkot). Tabel memakai 84,76. IPM 2025 (85,51) berasal dari vintage berbeda.
+- Pertumbuhan ekonomi 2023 sangat sementara; angka 2025 adalah hitung ulang dari PDRB ADHK dan kebetulan sama dengan 2023 (5,17%).
+- Kemiskinan 2025 berasal dari agregator (cocok dengan angka BPS RI); TPT 2025 dari BPS RI.
+
+## 15. CONTOH BENTUK JAWABAN IDEAL
+Pertanyaan: "Berapa tingkat pengangguran di Jakarta Timur?"
+Jawaban:
+TPT Jakarta Timur terbaru **6,78% (2025)**, turun 0,17 poin dari 2024.
+
+| Tahun | TPT (%) | Δ (poin) |
+|---|---|---|
+| 2020 | 9,29 | +2,94 |
+| 2021 | 8,23 | -1,06 |
+| 2022 | 8,39 | +0,16 |
+| 2023 | 7,24 | -1,15 |
+| 2024 | 6,95 | -0,29 |
+| 2025 | 6,78 | -0,17 |
+
+TPT turun dari 9,29% pada 2020 (pandemi), meski sempat naik tipis pada 2022; masih di atas level 2019 (6,35%). Pada 2025 TPT perempuan (7,56%) lebih tinggi dari laki-laki (6,27%).
+Sumber: BPS (Sakernas), via Renstra Kota Jakarta Timur 2025-2029 dan BPS RI.

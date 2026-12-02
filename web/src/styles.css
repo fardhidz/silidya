@@ -1248,7 +1248,6 @@ select {
   color: var(--ink);
   font-size: 14px;
   line-height: 1.65;
-  white-space: pre-wrap;
 }
 .aiAnswer__foot {
   display: flex;
@@ -2130,3 +2129,11 @@ select {
     flex: 0 0 auto;
   }
 }
+
+/* Markdown jawaban AI */
+.md p{margin:0 0 .6em}.md ul,.md ol{margin:0 0 .6em 1.2em;padding:0}.md li{margin:.15em 0}
+.md__tableWrap{overflow-x:auto;margin:.4em 0 .8em}
+.md__table{border-collapse:collapse;width:100%;font-size:.88em;white-space:nowrap}
+.md__table th,.md__table td{border:1px solid rgba(128,128,128,.28);padding:.35em .6em;text-align:left}
+.md__table th{background:rgba(37,99,235,.08);font-weight:600}
+.aiAnswer__warn{display:block;margin-top:.4em;color:#b45309}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "../components/Icon";
+import Markdown from "../components/Markdown";
 import { CONTENT_BASE, MAP_BASE, API_BASE, useJson } from "../lib/api";
 import { answer, type Answer } from "../lib/faq";
 import type { Contact, FaqItem, Manifest, Topic } from "../lib/types";
@@ -11,7 +12,7 @@ export default function Konsultasi() {
   const topics = useJson<{ topik: Topic[] }>(`${CONTENT_BASE}/topics.json`);
   const [q, setQ] = useState("");
   const [res, setRes] = useState<Answer | null>(null);
-  const [ai, setAi] = useState<{ state: "idle" | "loading" | "ok" | "fallback"; text: string }>({ state: "idle", text: "" });
+  const [ai, setAi] = useState<{ state: "idle" | "loading" | "ok" | "fallback"; text: string; truncated?: boolean }>({ state: "idle", text: "" });
   const seq = useRef(0);
 
   const docs = useMemo<FaqItem[]>(() => [
@@ -43,7 +44,7 @@ export default function Konsultasi() {
         if (!r.ok) throw new Error(String(r.status));
         return r.json();
       })
-      .then((j) => { if (my === seq.current) setAi({ state: "ok", text: j.answer ?? "" }); })
+      .then((j) => { if (my === seq.current) setAi({ state: "ok", text: j.answer ?? "", truncated: !!j.meta?.truncated }); })
       .catch((err) => {
         clearTimeout(timer);
         console.warn("Koneksi AI gagal:", err);
@@ -158,15 +159,15 @@ export default function Konsultasi() {
               </span>
               <button type="button" className="aiCopy" onClick={copyAnswer}>{copied ? "Tersalin" : "Salin"}</button>
             </header>
-            <p className="aiAnswer__text">{ai.text}</p>
+            <div className="aiAnswer__text"><Markdown text={ai.text} /></div>
+            {ai.truncated && <small className="aiAnswer__warn">Jawaban terpotong karena terlalu panjang. Coba pertanyaan yang lebih spesifik.</small>}
             <footer className="aiAnswer__foot">
               <Icon name="shield" size={14} />
               Jawaban disusun dari basis pengetahuan resmi BPS Jakarta Timur.
             </footer>
           </article>
         )}
-        {(ai.state === "loading" || ai.state === "ok") && figCard}
-        {ai.state === "fallback" && (
+                {ai.state === "fallback" && (
           <div className="aiNotice aiNotice--warn" role="status">
             <Icon name="alert" size={18} />
             <span>

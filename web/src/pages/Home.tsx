@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Icon, { type IconName } from "../components/Icon";
 import { CONTENT_BASE, MAP_BASE, useJson } from "../lib/api";
-import { fmtInt, fmtNum } from "../lib/format";
+import { fmtInt } from "../lib/format";
 import type { ContentItem, FaqItem, Highlights, Manifest, TopicsFile } from "../lib/types";
 
 const ask = (text: string) => { location.hash = `#/konsultasi?q=${encodeURIComponent(text)}`; };
@@ -40,14 +40,14 @@ export default function Home() {
 
   const example = faq?.[0] ?? {
     q: "Berapa jumlah penduduk Kota Jakarta Timur terbaru?",
-    a: "Berdasarkan data BPS Kota Jakarta Timur tahun 2025, jumlah penduduk Kota Jakarta Timur tercatat sebanyak 3.086.010 jiwa (1.547.132 laki-laki dan 1.538.878 perempuan).",
-    source: "BPS Kota Jakarta Timur — Rilis Kependudukan 2025"
+    a: "Penduduk Kota Jakarta Timur 2024 sekitar 3,2–3,3 juta jiwa (3.230.417 menurut Renstra; 3.254.977 menurut Databoks/BPS). Data 2025 belum tersedia.",
+    source: "BPS / Renstra Kota Jakarta Timur 2025-2029"
   };
   const latest = (news ?? []).slice().sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).slice(0, 3);
   const topics = tp?.topik ?? [];
 
   const heroStats = [
-    { value: hl ? `${fmtNum(hl.luas_total, 1)} km²` : "…", label: "Luas wilayah" },
+    { value: "185,53 km²" /* luas resmi (KB v2); luas_total poligon = 188,0 hanya untuk peta */, label: "Luas wilayah" },
     { value: man ? fmtInt(man.n_subsls) : "…", label: "Sub-SLS terpetakan" },
     { value: hl ? `${hl.n_kelurahan} / ${hl.n_kecamatan}` : "…", label: "Kelurahan / Kecamatan" },
   ];

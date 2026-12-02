@@ -15,8 +15,12 @@ class Settings(BaseSettings):
     wa_default_message: str = ""
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.1-flash-lite"
+    gemini_temperature: float = 0.2
+    gemini_max_output_tokens: int = 4096  # tabel + interpretasi butuh ruang; thinking model juga memakai kuota ini
     gcp_project_id: str = ""
     grounding_dir: str = "../web/public"
+    include_app_grounding: bool = False  # True = tambahkan topics/faq/series.json (sumber ganda, rawan konflik)
+    grounding_max_chars: int = 150000    # batas pengaman; jauh di bawah konteks Gemini
     knowledge_file: str = "knowledge/pengetahuan_dasar.txt"
 
 settings = Settings()

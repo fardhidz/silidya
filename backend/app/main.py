@@ -1,4 +1,5 @@
 import json
+import logging
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -15,8 +16,14 @@ from .db import Base, engine, get_db
 from .disclosure import Cell, apply_cell_rule, check_query_shape
 from .schemas import StatQuery, AskRequest
 
+log = logging.getLogger("sidlya.konsultasi")
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    _, meta = _grounding()  # gagal-keras di log saat start, bukan diam-diam saat user bertanya
+    log.info("Grounding AI: kb_loaded=%s chars=%s", meta["kb_loaded"], meta["chars"])
+    if not meta["kb_loaded"]:
+        log.error("KNOWLEDGE BASE TIDAK TERBACA (%s). Jawaban AI akan ditolak (503).", meta["kb_path"])
     if settings.app_env == "development":
         Base.metadata.create_all(engine)  # hanya dev; produksi memakai migrasi Alembic
     yield
@@ -99,10 +106,17 @@ def konsultasi_ask(req: AskRequest):
     """Proxy Gemini: key hanya di server; jawaban dibatasi konteks data resmi BPS."""
     if not settings.gemini_api_key:
         raise ApiError(503, "AI_NOT_CONFIGURED", "API Gemini belum dikonfigurasi di server.")
+    grounding, meta = _grounding()
+    if not meta["kb_loaded"]:
+        # Tanpa knowledge base, Gemini hanya menebak/menolak generik. Lebih baik gagal jelas.
+        log.error("Permintaan ditolak: knowledge base tidak terbaca di %s", meta["kb_path"])
+        raise ApiError(503, "KB_NOT_LOADED", "Basis pengetahuan belum termuat di server.")
     payload = {
-        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-        "contents": [{"role": "user", "parts": [{"text": f"KONTEKS DATA:\n{_grounding()}\n\nPERTANYAAN: {req.question}"}]}],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 700},
+        # KB di systemInstruction (bukan di pesan user): diperlakukan sebagai aturan+data, bukan input pengguna.
+        "systemInstruction": {"parts": [{"text": f"{SYSTEM_PROMPT}\n\nKONTEKS DATA:\n{grounding}"}]},
+        "contents": [{"role": "user", "parts": [{"text": f"PERTANYAAN: {req.question}"}]}],
+        "generationConfig": {"temperature": settings.gemini_temperature,
+                             "maxOutputTokens": settings.gemini_max_output_tokens},
     }
     try:
         r = httpx.post(
@@ -114,37 +128,47 @@ def konsultasi_ask(req: AskRequest):
     if r.status_code != 200:
         raise ApiError(502, "AI_UPSTREAM", f"Gemini menolak permintaan (HTTP {r.status_code}).")
     try:
-        text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"]).strip()
-    except (KeyError, IndexError, ValueError):
+        body = r.json()
+        cand = body["candidates"][0]
+        text = "".join(p.get("text", "") for p in cand["content"]["parts"]).strip()
+    except (KeyError, IndexError, ValueError, TypeError):
         raise ApiError(502, "AI_EMPTY", "Gemini tidak mengembalikan jawaban.")
     if not text:
         raise ApiError(502, "AI_EMPTY", "Gemini tidak mengembalikan jawaban.")
-    return {"answer": text, "model": settings.gemini_model}
+    finish = cand.get("finishReason", "")
+    truncated = finish == "MAX_TOKENS"
+    if truncated:
+        log.warning("Jawaban terpotong MAX_TOKENS (limit=%s). Naikkan GEMINI_MAX_OUTPUT_TOKENS.",
+                    settings.gemini_max_output_tokens)
+    return {"answer": text, "model": settings.gemini_model,
+            "meta": {"kb_loaded": True, "grounding_chars": meta["chars"], "truncated": truncated}}
 
 SYSTEM_PROMPT = (
     "Anda Si Lidya, asisten konsultasi statistik BPS Kota Jakarta Timur. "
-    "Jawab dalam Bahasa Indonesia, ringkas, maksimal tiga paragraf pendek. "
-    "KONTEKS DATA terdiri dari PENGETAHUAN DASAR (basis pengetahuan utama dari publikasi BPS) "
-    "dan data aplikasi; ikuti aturan menjawab yang tercantum di dalamnya. "
+    "Jawab dalam Bahasa Indonesia. "
+    "KONTEKS DATA adalah PENGETAHUAN DASAR (basis pengetahuan utama dari publikasi BPS). "
+    "Bagian 'ATURAN MENJAWAB' di dalamnya WAJIB diikuti dan mengalahkan gaya jawaban umum: "
+    "untuk indikator, sajikan nilai terbaru DAN deret waktu (tabel markdown) beserta kolom selisih yang sudah ada, "
+    "lalu 1-2 kalimat interpretasi tren; jangan menjawab dengan satu angka tunggal. "
+    "Gunakan format markdown sederhana (tabel, daftar, tebal) bila membantu; hindari kepanjangan di luar data yang diminta. "
     "Untuk angka, gunakan HANYA nilai yang tercantum pada KONTEKS DATA; sebutkan periode dan sumbernya. "
-    "Bila ada perbedaan angka, utamakan PENGETAHUAN DASAR. "
-    "Angka bertanda '~' atau berupa rentang adalah perkiraan — sampaikan sebagai perkiraan, bukan angka resmi. "
-    "Bila angka yang diminta tidak ada dalam konteks, katakan belum tersedia dan arahkan ke menu "
-    "Tabel Statistik, Topik Populer, website BPS Jakarta Timur, layanan PST, atau petugas layanan "
-    "— jangan mengarang angka. "
+    "Perhatikan satuan: jumlah penduduk miskin (ribu jiwa) berbeda dari garis kemiskinan (Rp/kapita/bulan) dan persentase (P0). "
+    "Angka bertanda '~' atau berupa rentang adalah perkiraan; sampaikan sebagai perkiraan, bukan angka resmi. "
+    "Jangan menampilkan kode status mentah (R/S/L) kepada pengguna. "
+    "Bila data yang diminta tidak ada dalam konteks, katakan belum tersedia, tampilkan data terdekat yang ada, "
+    "dan arahkan ke website BPS Jakarta Timur atau layanan PST; jangan mengarang angka. "
     "Definisi dan metode boleh dijelaskan sesuai konteks atau konsep resmi statistik BPS."
 )
 
-def _grounding() -> str:
-    """Pengetahuan dasar BPS sebagai sumber utama, ditambah data statis aplikasi."""
-    chunks = []
+_GROUNDING_CACHE: dict = {"key": None, "val": None}
+
+def _kb_path() -> Path:
     kb = Path(settings.knowledge_file)
-    if not kb.is_absolute():
-        kb = Path(__file__).resolve().parent.parent / kb
-    try:
-        chunks.append("PENGETAHUAN DASAR (sumber utama):\n" + kb.read_text(encoding="utf-8"))
-    except OSError:
-        pass
+    return kb if kb.is_absolute() else Path(__file__).resolve().parent.parent / kb
+
+def _app_chunks() -> list[str]:
+    """Data statis aplikasi. Default MATI: duplikat KB dan pernah bertentangan dengannya."""
+    chunks: list[str] = []
     base = Path(settings.grounding_dir)
     try:
         topics = json.loads((base / "content" / "topics.json").read_text(encoding="utf-8"))
@@ -158,9 +182,36 @@ def _grounding() -> str:
         for i in series.get("indicators", []):
             pts = "; ".join(f"{p['year']}: {p['value']} {i['unit']} [{p['status']}]" for p in i["series"])
             chunks.append(f"- {i['name']} ({i['region']}): {pts}")
+    except (OSError, ValueError, KeyError) as e:
+        log.warning("Data aplikasi untuk grounding tidak terbaca: %s", e)
+    return chunks
+
+def _grounding() -> tuple[str, dict]:
+    """(teks konteks, meta). KB utuh (tanpa dipotong diam-diam); di-cache per mtime file."""
+    kb_path = _kb_path()
+    try:
+        mtime = kb_path.stat().st_mtime_ns
     except OSError:
-        pass
-    return "\n".join(chunks)[:16000]
+        mtime = None
+    key = (str(kb_path), mtime, settings.include_app_grounding, settings.grounding_max_chars)
+    if _GROUNDING_CACHE["key"] == key:
+        return _GROUNDING_CACHE["val"]
+    chunks, kb_loaded = [], False
+    try:
+        chunks.append("PENGETAHUAN DASAR (sumber utama):\n" + kb_path.read_text(encoding="utf-8"))
+        kb_loaded = True
+    except OSError as e:
+        log.error("Knowledge base tidak terbaca (%s): %s", kb_path, e)
+    if settings.include_app_grounding:
+        chunks += _app_chunks()
+    text = "\n".join(chunks)
+    if len(text) > settings.grounding_max_chars:
+        log.error("Grounding %d char melebihi batas %d dan DIPOTONG. Naikkan GROUNDING_MAX_CHARS.",
+                  len(text), settings.grounding_max_chars)
+        text = text[: settings.grounding_max_chars]
+    val = (text, {"kb_loaded": kb_loaded, "chars": len(text), "kb_path": str(kb_path)})
+    _GROUNDING_CACHE.update(key=key, val=val)
+    return val
 
 @app.post("/api/v1/statistics/query")
 def statistics_query(q: StatQuery, request: Request, db: Session = Depends(get_db)):

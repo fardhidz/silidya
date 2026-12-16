@@ -4,6 +4,10 @@ import Markdown from "../components/Markdown";
 import { CONTENT_BASE, MAP_BASE, API_BASE, useJson } from "../lib/api";
 import { answer, type Answer } from "../lib/faq";
 import type { Contact, FaqItem, Manifest, Topic } from "../lib/types";
+import whatsappIcon from "../../assets/whatsapp.svg";
+
+type AiState = { state: "idle" | "loading" | "ok" | "fallback"; text: string; truncated?: boolean };
+type Turn = { id: number; question: string; local: Answer; ai: AiState };
 
 export default function Konsultasi() {
   const faq = useJson<FaqItem[]>(`${CONTENT_BASE}/faq.json`);
@@ -11,9 +15,13 @@ export default function Konsultasi() {
   const man = useJson<Manifest>(`${MAP_BASE}/manifest.json`);
   const topics = useJson<{ topik: Topic[] }>(`${CONTENT_BASE}/topics.json`);
   const [q, setQ] = useState("");
-  const [res, setRes] = useState<Answer | null>(null);
-  const [ai, setAi] = useState<{ state: "idle" | "loading" | "ok" | "fallback"; text: string; truncated?: boolean }>({ state: "idle", text: "" });
+  const [ai, setAi] = useState<AiState>({ state: "idle", text: "" });
+  const [turns, setTurns] = useState<Turn[]>([]);
   const seq = useRef(0);
+  const chatEnd = useRef<HTMLDivElement>(null);
+  const composer = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => { if (turns.length) chatEnd.current?.scrollIntoView({ block: "end" }); }, [turns]);
 
   const docs = useMemo<FaqItem[]>(() => [
     ...(faq.data ?? []),
@@ -25,11 +33,12 @@ export default function Konsultasi() {
   ], [faq.data, man.data]);
 
   const ask = (text: string) => {
-    setQ(text);
+    setQ("");
+    if (composer.current) composer.current.style.height = "auto";
     const local = answer(text, docs, topics.data?.topik ?? []);
-    setRes(local);
     if (!text.trim()) { setAi({ state: "idle", text: "" }); return; }
     const my = ++seq.current;
+    setTurns((prev) => [...prev.map((t): Turn => t.ai.state === "loading" ? { ...t, ai: { state: "fallback", text: "" } } : t), { id: my, question: text, local, ai: { state: "loading", text: "" } }]);
     setAi({ state: "loading", text: "" });
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 25000);
@@ -44,11 +53,19 @@ export default function Konsultasi() {
         if (!r.ok) throw new Error(String(r.status));
         return r.json();
       })
-      .then((j) => { if (my === seq.current) setAi({ state: "ok", text: j.answer ?? "", truncated: !!j.meta?.truncated }); })
+      .then((j) => { if (my === seq.current) {
+        const next: AiState = { state: "ok", text: j.answer ?? "", truncated: !!j.meta?.truncated };
+        setAi(next);
+        setTurns((prev) => prev.map((t) => t.id === my ? { ...t, ai: next } : t));
+      } })
       .catch((err) => {
         clearTimeout(timer);
         console.warn("Koneksi AI gagal:", err);
-        if (my === seq.current) setAi({ state: "fallback", text: "" });
+        if (my === seq.current) {
+          const next: AiState = { state: "fallback", text: "" };
+          setAi(next);
+          setTurns((prev) => prev.map((t) => t.id === my ? { ...t, ai: next } : t));
+        }
       });
   };
 
@@ -66,28 +83,27 @@ export default function Konsultasi() {
 
   const [copied, setCopied] = useState(false);
 
-  const copyAnswer = () => {
-    if (!ai.text) return;
-    navigator.clipboard?.writeText(ai.text).then(() => {
+  const copyTurn = (text: string) => {
+    navigator.clipboard?.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
   };
 
-  const figCard = res?.kind === "number" && res.figure ? (
+  const figureCard = (result: Answer | null) => result?.kind === "number" && result.figure ? (
     <article className="aiFigure">
       <div className="aiFigure__top">
-        <span>{res.figure.topic.nama}</span>
+        <span>{result.figure.topic.nama}</span>
         <em className="badge badge--ok">Resmi</em>
       </div>
-      <p className="aiFigure__value">{res.figure.figure.nilai}<span>periode {res.figure.figure.periode}</span></p>
-      {res.figure.figure.rincian && <p className="aiFigure__detail">{res.figure.figure.rincian}</p>}
-      <p className="aiFigure__source">Sumber: {res.figure.figure.url
-        ? <a className="link" href={res.figure.figure.url} target="_blank" rel="noopener noreferrer">{res.figure.figure.sumber} <Icon name="external" size={14} /></a>
-        : res.figure.figure.sumber}</p>
+      <p className="aiFigure__value">{result.figure.figure.nilai}<span>periode {result.figure.figure.periode}</span></p>
+      {result.figure.figure.rincian && <p className="aiFigure__detail">{result.figure.figure.rincian}</p>}
+      <p className="aiFigure__source">Sumber: {result.figure.figure.url
+        ? <a className="link" href={result.figure.figure.url} target="_blank" rel="noopener noreferrer">{result.figure.figure.sumber} <Icon name="external" size={14} /></a>
+        : result.figure.figure.sumber}</p>
       <small className="aiFigure__note">Angka resmi BPS tingkat kota/provinsi — angka per sub-SLS hanya dari dataset aplikasi (Peta).</small>
       <div className="chips">
-        <a className="chip" href={`#topik?${res.figure.topic.id}`}>Buka topik {res.figure.topic.nama}</a>
+        <a className="chip" href={`#topik?${result.figure.topic.id}`}>Buka topik {result.figure.topic.nama}</a>
         <a className="chip" href="#tabel">Tabel statistik</a>
       </div>
     </article>
@@ -104,124 +120,54 @@ export default function Konsultasi() {
   ];
 
   return (
-    <div className="page page--narrow page--konsultasi">
-      <section className="aiHero">
-        <span className="aiHero__badge"><Icon name="chat" size={14} /> Asisten Statistik BPS</span>
-        <h1 className="aiHero__title">Tanya data Jakarta Timur</h1>
-        <p className="aiHero__lead">Dapatkan jawaban cepat dari data resmi, indikator, topik, dan publikasi BPS Kota Jakarta Timur.</p>
-        <div className="aiHero__meta">
-          <span><Icon name="shield" size={14} /> Data resmi</span>
-          <span><Icon name="layers" size={14} /> Terhubung ke topik</span>
-          <span><Icon name="phone" size={14} /> Bantuan petugas</span>
-        </div>
-      </section>
-
-      <form className="aiAsk" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
-        <label className="search aiAsk__field">
-          <Icon name="search" size={20} />
-          <input type="search" enterKeyHint="search" placeholder="Tanya apa saja tentang data Jakarta Timur..." value={q}
-            onChange={(e) => { setQ(e.target.value); setRes(null); }} aria-label="Pertanyaan" />
-        </label>
-        <button className="btn btn--primary aiAsk__submit" type="submit" disabled={ai.state === "loading"}>
-          {ai.state !== "loading" && <Icon name="send" size={16} />}
-          {ai.state === "loading" ? "Menjawab…" : "Tanya"}
-        </button>
-      </form>
-
-      {!res && (
-        <div className="aiSuggestions">
-          <span className="aiSuggestions__label">Contoh pertanyaan</span>
-          <div className="chips" aria-label="Contoh pertanyaan">
-            {POPULAR_QUESTIONS.map((item) => (
-              <button key={item} className="chip" onClick={() => ask(item)}>{item}</button>
-            ))}
+    <div className={`page page--konsultasi aiDesktop${turns.length ? " hasConversation" : ""}`}>
+      <div className="aiDesktop__history" aria-live="polite">
+        {!turns.length ? <div className="aiDesktop__welcome">
+          <span className="aiDesktop__welcomeIcon"><Icon name="chat" size={25} /></span>
+          <h1>Apa yang ingin Anda ketahui?</h1>
+          <p>Tanyakan seputar data dan statistik Jakarta Timur.</p>
+        </div> : turns.map((turn) => <div className="aiDesktop__turn" key={turn.id}>
+          <div className="aiDesktop__user"><span>Anda</span><p>{turn.question}</p></div>
+          <div className="aiDesktop__reply">
+            <div className="aiDesktop__replyLabel"><span className="aiDesktop__avatar"><Icon name="chat" size={15} /></span><b>Si Lidya</b></div>
+            {turn.ai.state === "loading" && <div className="aiDesktop__status"><span className="spinner" aria-hidden="true" /> Menyiapkan jawaban…</div>}
+            {turn.ai.state === "ok" && <>
+              <div className="aiDesktop__answer"><Markdown text={turn.ai.text} /></div>
+              {turn.ai.truncated && <small className="aiAnswer__warn">Jawaban terpotong karena terlalu panjang. Coba pertanyaan yang lebih spesifik.</small>}
+              <button className="aiDesktop__copy" type="button" onClick={() => copyTurn(turn.ai.text)}>{copied ? "Tersalin" : "Salin jawaban"}</button>
+            </>}
+            {turn.ai.state === "fallback" && <>
+              <p className="aiDesktop__fallback">AI tidak tersambung. Berikut jawaban dari data yang tersedia di aplikasi.</p>
+              {turn.local.kind === "ok" && <><p>{turn.local.best.a}</p><small>Sumber: {turn.local.best.source}</small></>}
+              {turn.local.kind === "number" && (turn.local.figure ? figureCard(turn.local) : <p>Angka yang diminta dapat diperiksa melalui <a href="#tabel">Tabel Statistik</a>, <a href="#peta">Peta</a>, atau <a href="#topik">Topik Populer</a>.</p>)}
+              {turn.local.kind === "none" && <><p>Belum dapat memastikan jawabannya dari sumber yang tersedia. Cek <a href="#topik">Topik Populer</a> atau hubungi petugas.</p>{turn.local.suggestions.length > 0 && <div className="aiDesktop__alternatives">{turn.local.suggestions.map((d) => <button type="button" key={d.q} onClick={() => ask(d.q)}>{d.q}</button>)}</div>}</>}
+            </>}
           </div>
-        </div>
-      )}
-
-      <div className="aiResults" aria-live="polite">
-        {ai.state === "loading" && (
-          <div className="aiStatus">
-            <span className="spinner" aria-hidden="true" />
-            <span className="aiStatus__text">
-              <b>Si Lidya sedang membaca basis data</b>
-              <small>Menyiapkan jawaban dari sumber resmi BPS…</small>
-            </span>
-          </div>
-        )}
-        {ai.state === "ok" && (
-          <article className="aiAnswer">
-            <header className="aiAnswer__head">
-              <span className="aiAnswer__avatar"><Icon name="chat" size={18} /></span>
-              <span className="aiAnswer__who">
-                <b>Si Lidya</b>
-                <small>Powered by Gemini</small>
-              </span>
-              <button type="button" className="aiCopy" onClick={copyAnswer}>{copied ? "Tersalin" : "Salin"}</button>
-            </header>
-            <div className="aiAnswer__text"><Markdown text={ai.text} /></div>
-            {ai.truncated && <small className="aiAnswer__warn">Jawaban terpotong karena terlalu panjang. Coba pertanyaan yang lebih spesifik.</small>}
-            <footer className="aiAnswer__foot">
-              <Icon name="shield" size={14} />
-              Jawaban disusun dari basis pengetahuan resmi BPS Jakarta Timur.
-            </footer>
-          </article>
-        )}
-                {ai.state === "fallback" && (
-          <div className="aiNotice aiNotice--warn" role="status">
-            <Icon name="alert" size={18} />
-            <span>
-              <b>AI tidak tersambung</b>
-              <small>Server AI ({API_BASE}) tidak dapat dihubungi. Menampilkan jawaban lokal.</small>
-            </span>
-          </div>
-        )}
-        {(ai.state === "idle" || ai.state === "fallback") && (
-          <div className="aiLocalList">
-            {res?.kind === "ok" && (
-              <article className="aiLocal">
-                <header className="aiLocal__head"><Icon name="info" size={16} /> Jawaban lokal</header>
-                <p>{res.best.a}</p>
-                <small>Sumber: {res.best.source}</small>
-              </article>
-            )}
-            {res?.kind === "number" && (res.figure ? figCard : (
-              <article className="aiLocal">
-                <p>Permintaan angka dijawab dari dataset terverifikasi. Buka <a className="link" href="#tabel">Tabel Statistik</a> atau <a className="link" href="#peta">Peta</a>. Angka resmi lintas sektor tersedia di <a className="link" href="#topik">Topik Populer</a>.</p>
-              </article>
-            ))}
-            {res?.kind === "none" && (
-              <article className="aiLocal">
-                <p>Belum dapat memastikan jawabannya dari sumber yang tersedia. Cek <a className="link" href="#topik">Topik Populer</a> atau hubungi petugas.</p>
-                {res.suggestions.length > 0 && <>
-                  <small>Mungkin maksud Anda:</small>
-                  <div className="chips">{res.suggestions.map((d) => <button key={d.q} className="chip" onClick={() => ask(d.q)}>{d.q}</button>)}</div>
-                </>}
-              </article>
-            )}
-            {res?.kind === "empty" && <article className="aiLocal"><p>Tuliskan pertanyaan terlebih dahulu.</p></article>}
-          </div>
-        )}
+        </div>)}
+        <div ref={chatEnd} />
       </div>
 
-      <section className="aiContact">
-        <span className="aiContact__icon"><Icon name="phone" size={20} /></span>
-        <div className="aiContact__body">
-          <h2>Butuh bantuan petugas?</h2>
-          <p>Tim layanan BPS Jakarta Timur siap membantu pertanyaan statistik dan administrasi.</p>
-          {wa ? (
-            <>
-              <a className="btn btn--wa" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="phone" size={18} /> Hubungi via WhatsApp</a>
-              {ct.hours && <small>Jam layanan: {ct.hours}</small>}
-            </>
-          ) : (
-            <>
-              <button className="btn" disabled>Kontak petugas belum tersedia</button>
-              {import.meta.env.DEV && <small>Isi nomor di public/content/contact.json</small>}
-            </>
-          )}
-        </div>
+      <form className="aiDesktop__composer" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
+        <textarea ref={composer} value={q} rows={2} placeholder="Tulis pertanyaan Anda..." aria-label="Pertanyaan"
+          onChange={(e) => { setQ(e.target.value); e.target.style.height = "auto"; e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`; }}
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (q.trim() && ai.state !== "loading") ask(q); } }} />
+        <button type="submit" aria-label="Kirim pertanyaan" title="Kirim pertanyaan" disabled={!q.trim() || ai.state === "loading"}><Icon name="send" size={19} /></button>
+      </form>
+
+      {!turns.length && <div className="aiDesktop__suggestions" aria-label="Contoh pertanyaan">
+        <span>Contoh pertanyaan</span>
+        <div>{POPULAR_QUESTIONS.slice(0, 4).map((item, index) => <button type="button" key={item} onClick={() => ask(item)}>
+          <Icon name={(["users", "wallet", "briefcase", "trending"] as const)[index]} size={18} /><span>{item}</span><Icon name="right" size={16} />
+        </button>)}</div>
+      </div>}
+
+      <section className="aiDesktop__help">
+        <span className="aiDesktop__waIcon"><img src={whatsappIcon} alt="" /></span>
+        <div><h2>Butuh bantuan petugas?</h2><p>Belum menemukan jawaban? Konsultasikan langsung dengan petugas BPS.</p></div>
+        {wa ? <a href={wa} target="_blank" rel="noopener noreferrer"><img src={whatsappIcon} alt="" /> Hubungi via WhatsApp</a>
+          : <span className="aiDesktop__noContact">Kontak petugas belum tersedia</span>}
       </section>
     </div>
   );
+
 }

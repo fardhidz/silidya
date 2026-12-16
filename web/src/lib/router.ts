@@ -2,20 +2,19 @@ import { useEffect, useState } from "react";
 
 export const ROUTES = [
   { id: "beranda", label: "Beranda", icon: "home" },
-  { id: "publikasi", label: "Publikasi", icon: "book" },
+  { id: "tabel", label: "Tabel Data", icon: "table" },
   { id: "peta", label: "Peta", icon: "map" },
-  { id: "tabel", label: "Tabel", icon: "table" },
-  { id: "konsultasi", label: "Tanya AI", icon: "chat" },
+  { id: "publikasi", label: "Publikasi", icon: "book" },
   { id: "topik", label: "Topik", icon: "layers" },
   { id: "berita", label: "Berita", icon: "news" },
+  { id: "konsultasi", label: "Tanya AI", icon: "chat" },
 ] as const;
 
-/** 5 menu utama untuk navigasi bawah di layar ponsel (termasuk Publikasi) */
+/** Menu utama navigasi bawah; halaman lain dibuka lewat Lainnya. */
 export const BOTTOM_ROUTES = [
   { id: "beranda", label: "Beranda", icon: "home" },
-  { id: "publikasi", label: "Publikasi", icon: "book" },
-  { id: "peta", label: "Peta", icon: "map" },
   { id: "tabel", label: "Tabel", icon: "table" },
+  { id: "peta", label: "Peta", icon: "map" },
   { id: "konsultasi", label: "Tanya AI", icon: "chat" },
 ] as const;
 

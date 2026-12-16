@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 410" role="img" aria-labelledby="title">
+<title id="title">Ilustrasi kota Jakarta Timur dan data statistik</title>
+<rect width="620" height="410" rx="28" fill="#DFEDFC"/>
+<circle cx="480" cy="88" r="53" fill="#FCE8D5"/>
+<path d="M0 310c112-62 209-50 309-15s208 21 311-44v159H0z" fill="#DDF3E8"/>
+<path d="M0 349c112-38 218-35 326 8s209 20 294-21v74H0z" fill="#A9DFC8"/>
+<g fill="#fff" stroke="#A9C8EB" stroke-width="3"><rect x="92" y="161" width="82" height="141" rx="5"/><rect x="180" y="112" width="103" height="187" rx="5"/><rect x="296" y="178" width="80" height="126" rx="5"/><rect x="388" y="137" width="92" height="165" rx="5"/></g>
+<g fill="#9CC4EB"><path d="M112 181h15v18h-15zm28 0h15v18h-15zm-28 32h15v18h-15zm28 0h15v18h-15zm-28 32h15v18h-15zm28 0h15v18h-15z"/><path d="M200 138h19v21h-19zm31 0h19v21h-19zm-31 36h19v21h-19zm31 0h19v21h-19zm-31 36h19v21h-19zm31 0h19v21h-19zm-31 36h19v21h-19zm31 0h19v21h-19z"/><path d="M316 198h16v19h-16zm26 0h16v19h-16zm-26 32h16v19h-16zm26 0h16v19h-16zM409 158h17v20h-17zm28 0h17v20h-17zm-28 34h17v20h-17zm28 0h17v20h-17zm-28 34h17v20h-17zm28 0h17v20h-17z"/></g>
+<path d="M180 112h103l-52-35z" fill="#3978D5"/><path d="M210 91V59h44v32" fill="none" stroke="#3978D5" stroke-width="6"/><path d="M229 59V38h8v21" fill="#3978D5"/>
+<g fill="none" stroke="#3978D5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M389 250l35-26 29 10 44-56"/><path d="M485 178h12v12"/></g>
+<g><path d="M53 320v-70" stroke="#755F4E" stroke-width="8"/><circle cx="54" cy="237" r="35" fill="#5EBB92"/><circle cx="31" cy="252" r="23" fill="#78CDA3"/><path d="M528 320v-85" stroke="#755F4E" stroke-width="9"/><circle cx="527" cy="218" r="42" fill="#4BAE82"/><circle cx="555" cy="240" r="28" fill="#78CDA3"/></g>
+<path d="M75 335c153-25 283-18 469 12" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+<g fill="#3978D5"><circle cx="90" cy="71" r="7"/><circle cx="116" cy="57" r="4"/><circle cx="546" cy="118" r="5"/></g>
+</svg>

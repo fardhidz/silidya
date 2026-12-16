@@ -47,10 +47,10 @@ export default function TrendChart({
 
   // Resolusi kanvas viewBox
   const W = narrow ? 360 : 640;
-  const H = narrow ? 210 : 250;
+  const H = narrow ? 210 : 205;
   const L = narrow ? 48 : 56;
   const R = narrow ? 16 : 20;
-  const T = 36; // Ruang ekstra untuk floating tooltip
+  const T = narrow ? 36 : 24;
   const B = 28;
 
   const vs = points.map((p) => p.value);
@@ -64,11 +64,14 @@ export default function TrendChart({
   lo -= pad;
   hi += pad;
 
-  const getX = (i: number) => L + (i * (W - L - R)) / (points.length - 1);
+  const firstYear = points[0].year;
+  const lastYear = points[points.length - 1].year;
+  const getX = (i: number) => L + ((narrow ? i / (points.length - 1) : (points[i].year - firstYear) / (lastYear - firstYear || 1)) * (W - L - R));
   const getY = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
 
   const coords = points.map((p, i) => ({ x: getX(i), y: getY(p.value) }));
   const smoothCurve = getSmoothSpline(coords);
+  const desktopSegments = points.slice(1).flatMap((point, i) => point.year - points[i].year === 1 ? [`M ${coords[i].x.toFixed(1)},${coords[i].y.toFixed(1)} L ${coords[i + 1].x.toFixed(1)},${coords[i + 1].y.toFixed(1)}`] : []);
   const areaPath = `${smoothCurve} L ${coords[coords.length - 1].x.toFixed(1)},${H - B} L ${coords[0].x.toFixed(1)},${H - B} Z`;
 
   // Ticks grid vertikal
@@ -98,9 +101,9 @@ export default function TrendChart({
       <defs>
         {/* Soft Modern Gradient Fill */}
         <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.22" />
-          <stop offset="85%" stopColor="#1d4ed8" stopOpacity="0.02" />
-          <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0.00" />
+          <stop offset="0%" stopColor={narrow ? "#1d4ed8" : "#0e7490"} stopOpacity="0.22" />
+          <stop offset="85%" stopColor={narrow ? "#1d4ed8" : "#0e7490"} stopOpacity="0.02" />
+          <stop offset="100%" stopColor={narrow ? "#1d4ed8" : "#0e7490"} stopOpacity="0.00" />
         </linearGradient>
 
         {/* Drop shadow untuk tooltip */}
@@ -140,20 +143,20 @@ export default function TrendChart({
         x2={activeCoord.x}
         y1={activeCoord.y}
         y2={H - B}
-        stroke="#1d4ed8"
+        stroke={narrow ? "#1d4ed8" : "#0e7490"}
         strokeWidth="1.5"
         strokeDasharray="2,2"
         opacity="0.6"
       />
 
       {/* Area Kurva Terisi */}
-      <path d={areaPath} fill="url(#trendGradient)" />
+      {narrow && <path d={areaPath} fill="url(#trendGradient)" />}
 
       {/* Garis Kurva Halus */}
       <path
-        d={smoothCurve}
+        d={narrow ? smoothCurve : desktopSegments.join(" ")}
         fill="none"
-        stroke="#1d4ed8"
+        stroke={narrow ? "#1d4ed8" : "#0e7490"}
         strokeWidth={narrow ? 2.4 : 2.8}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -168,8 +171,8 @@ export default function TrendChart({
             {/* Halo ring pada titik aktif */}
             {isActive && (
               <>
-                <circle cx={c.x} cy={c.y} r="9" fill="#1d4ed8" opacity="0.18" />
-                <circle cx={c.x} cy={c.y} r="6" fill="none" stroke="#1d4ed8" strokeWidth="2" />
+                <circle cx={c.x} cy={c.y} r="9" fill={narrow ? "#1d4ed8" : "#0e7490"} opacity="0.18" />
+                <circle cx={c.x} cy={c.y} r="6" fill="none" stroke={narrow ? "#1d4ed8" : "#0e7490"} strokeWidth="2" />
               </>
             )}
 
@@ -178,8 +181,8 @@ export default function TrendChart({
               cx={c.x}
               cy={c.y}
               r={isActive ? 4.5 : 3.5}
-              fill={isActive ? "#1d4ed8" : "#ffffff"}
-              stroke="#1d4ed8"
+              fill={isActive ? (narrow ? "#1d4ed8" : "#0e7490") : "#ffffff"}
+              stroke={narrow ? "#1d4ed8" : "#0e7490"}
               strokeWidth="2"
             />
 
@@ -203,7 +206,7 @@ export default function TrendChart({
             />
 
             {/* Label Tahun pada Sumbu X */}
-            <text
+            {(narrow || points.length <= 9 || i === 0 || i === points.length - 1 || isActive || i % 3 === 0) && <text
               x={c.x}
               y={H - 8}
               fill={isActive ? "var(--brand-ink)" : "var(--muted)"}
@@ -213,7 +216,7 @@ export default function TrendChart({
               textAnchor="middle"
             >
               {p.year}
-            </text>
+            </text>}
           </g>
         );
       })}

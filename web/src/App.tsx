@@ -9,6 +9,7 @@ import Konsultasi from "./pages/Konsultasi";
 import Tabel from "./pages/Tabel";
 import Topik from "./pages/Topik";
 import "./styles.css";
+import bpsLogo from "../assets/logo-bps.png";
 
 // Halaman peta (~4 MB, termasuk geometri SLS) hanya dimuat saat menu Peta dibuka -> beranda tetap ringan.
 const StatMap = lazy(() => import("./features/map/StatMap"));
@@ -23,13 +24,14 @@ export default function App() {
   }, [route]);
 
   return (
-    <div className="app">
+    <div className="app" data-route={route}>
       <header className="header">
         <a className="brand" href="#beranda" aria-label="Si Lidya 2.0 — Beranda">
-          <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={36} height={36} />
+          <img src={`${import.meta.env.BASE_URL}icons/brand-mark.png`} alt="" width={36} height={36} />
           <span><b>Si Lidya 2.0</b><small>BPS Kota Jakarta Timur</small></span>
         </a>
         <Nav current={route} variant="top" />
+        <span className="header__agency"><img src={bpsLogo} alt="Logo BPS" /><span>BADAN PUSAT<br />STATISTIK</span></span>
       </header>
 
       <main ref={main} className={route === "peta" ? "main main--map" : "main"} id="main" tabIndex={-1}>

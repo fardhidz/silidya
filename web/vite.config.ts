@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
       : [
           VitePWA({
             registerType: "autoUpdate",
-            includeAssets: ["icon.svg", "icons/*.png"],
+            includeAssets: ["icons/*.png"],
             manifest: {
               name: "Si Lidya 2.0",
               short_name: "Si Lidya",
@@ -20,14 +20,13 @@ export default defineConfig(({ mode }) => ({
               lang: "id",
               display: "standalone",
               orientation: "any",
-              theme_color: "#4f46e5",
-              background_color: "#4338ca",
+              theme_color: "#f8faf9",
+              background_color: "#f8faf9",
               categories: ["education", "utilities"],
               icons: [
                 { src: "icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
                 { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
                 { src: "icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-                { src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
               ],
             },
             workbox: {

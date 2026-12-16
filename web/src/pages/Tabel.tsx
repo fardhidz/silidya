@@ -12,7 +12,8 @@ import type { KecamatanFile, SeriesFile } from "../lib/types";
 export default function Tabel() {
   const [tab, setTab] = useState<"tahunan" | "kecamatan">("tahunan");
   return (
-    <div className="page">
+    <div className="page page--tabel">
+      <div className="tabelHeading">
       <h1 className="page-title">Tabel Statistik</h1>
       <div className="tabs" role="tablist" aria-label="Jenis tabel">
         <button role="tab" aria-selected={tab === "tahunan"} className={tab === "tahunan" ? "tab active" : "tab"} onClick={() => setTab("tahunan")}>
@@ -21,6 +22,7 @@ export default function Tabel() {
         <button role="tab" aria-selected={tab === "kecamatan"} className={tab === "kecamatan" ? "tab active" : "tab"} onClick={() => setTab("kecamatan")}>
           Per Kecamatan
         </button>
+      </div>
       </div>
       {tab === "tahunan" ? <TabelTahunan /> : <TabelKecamatan />}
     </div>
@@ -76,6 +78,8 @@ function TabelTahunan() {
 
   return (
     <>
+      <div className="dyn">
+        <aside className="indicatorSidebar" aria-label="Daftar indikator tahunan">
       <label className="search">
         <Icon name="search" size={20} />
         <input type="search" enterKeyHint="search" placeholder="Cari indikator: penduduk, kemiskinan, pengangguran, IPM, PDRB…"
@@ -83,7 +87,7 @@ function TabelTahunan() {
       </label>
 
       {!matches.length ? <Empty>Tidak ada indikator yang cocok dengan kata kunci itu.</Empty> : (
-        <div className="dyn">
+        <>
           <CompactSelect
             className="indpick"
             ariaLabel="Pilih indikator tahunan"
@@ -100,23 +104,22 @@ function TabelTahunan() {
           />
           <div className="indlist">
             {matches.map((i) => {
-              const last = i.series[i.series.length - 1];
               return (
                 <button key={i.code} className={sel?.code === i.code ? "ind active" : "ind"}
                   onClick={() => setSelCode(i.code)} aria-pressed={sel?.code === i.code}>
                   <span className="ind__name">{i.name}</span>
-                  <span className="ind__meta">
-                    {i.region} · {last ? `${last.year}: ${fmtNum(last.value, seriesDecimals(i.unit))} ${i.unit}` : "tanpa data"}
-                  </span>
                 </button>
               );
             })}
           </div>
+        </>
+      )}
+        </aside>
 
-          {sel && (
+      {sel && !!matches.length && (
             <div className="dyndetail">
               <div className="dyndetail__head">
-                <h2>{sel.name}</h2>
+                <div><h2>{sel.name}</h2><p className="dyndetail__region">{sel.region}</p></div>
                 <button className="btn btn--primary btn--csv" onClick={exportCsv} disabled={busy} aria-label={busy ? "Menyiapkan CSV" : "Unduh CSV"}>
                   <Icon name="download" size={18} /> <span className="btn__label">{busy ? "Menyiapkan…" : "Unduh CSV"}</span>
                 </button>
@@ -125,7 +128,6 @@ function TabelTahunan() {
                 <summary>Definisi & wilayah <Icon name="down" size={16} /></summary>
                 <p>{sel.definition} · Wilayah: {sel.region} · Satuan: {sel.unit}</p>
               </details>
-
               {selPoint && (
                 <div className="statcard">
                   <div className="statcard__top">
@@ -147,8 +149,9 @@ function TabelTahunan() {
               </p>
 
               <div className="seriesrows">
+                <div className="seriesrow seriesrow--head" aria-hidden="true"><span className="seriesrow__year">Tahun</span><span className="seriesrow__status">Status</span><span className="seriesrow__val">Nilai statistik</span></div>
                 {[...sel.series].reverse().map((p) => (
-                  <button key={p.year} className={p.year === selPoint?.year ? "seriesrow active" : "seriesrow"}
+                  <button key={p.year} className={`seriesrow${p.year === sel.series[sel.series.length - 1]?.year ? " latest" : ""}${p.year === selPoint?.year ? " active" : ""}`}
                     onClick={() => setSelYear(p.year)} aria-pressed={p.year === selPoint?.year}>
                     <span className="seriesrow__year">{p.year}</span>
                     <i className={p.status === "resmi" ? "dot" : "dot dot--dummy"} aria-hidden="true" />
@@ -166,8 +169,7 @@ function TabelTahunan() {
               )}
             </div>
           )}
-        </div>
-      )}
+      </div>
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </>
@@ -244,6 +246,7 @@ function TabelKecamatan() {
 
   return (
     <>
+      <div className="kecWorkspace">
       <div className="toolbar toolbar--kec">
         <label className="search search--kec">
           <Icon name="search" size={18} />
@@ -330,6 +333,7 @@ function TabelKecamatan() {
           </div>
         </>
       )}
+      </div>
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </>

@@ -14,7 +14,7 @@ services:
     volumes: [pgdata:/var/lib/postgresql/data]
   api:
     build: ./backend
-    env_file: ./backend/.env.example
+    env_file: ./backend/.env
     environment:
       DATABASE_URL: postgresql+psycopg://sidlya:${DB_PASSWORD:-change-me-dev-only}@db:5432/sidlya
     depends_on:

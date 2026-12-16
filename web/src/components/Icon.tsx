@@ -29,6 +29,9 @@ const P = {
   mapPin: "M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
   shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
   send: "M22 2 11 13M22 2l-7 20-4-9-9-4z",
+  play: "m8 5 11 7-11 7z",
+  pause: "M8 5v14M16 5v14",
+  more: "M5 12h.01M12 12h.01M19 12h.01",
 } as const;
 
 export type IconName = keyof typeof P;

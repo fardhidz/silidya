@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 410" role="img" aria-labelledby="title">
+<title id="title">Ilustrasi eksplorasi data statistik</title>
+<rect width="620" height="410" rx="28" fill="#DFEDFC"/>
+<circle cx="508" cy="82" r="53" fill="#FCE8D5"/>
+<path d="M0 343c112-47 216-41 322-4s210 25 298-18v89H0z" fill="#DDF3E8"/>
+<rect x="81" y="91" width="458" height="258" rx="20" fill="#fff" stroke="#B7D1EC" stroke-width="3"/>
+<path d="M82 112a21 21 0 0 1 21-21h414a21 21 0 0 1 21 21v24H82z" fill="#3978D5"/>
+<circle cx="107" cy="114" r="5" fill="#fff" opacity=".85"/><circle cx="125" cy="114" r="5" fill="#fff" opacity=".65"/><circle cx="143" cy="114" r="5" fill="#fff" opacity=".45"/>
+<rect x="105" y="161" width="181" height="153" rx="13" fill="#F1F7FF"/>
+<path d="M127 282h135M127 250h135M127 218h135" stroke="#D6E6F6" stroke-width="2"/>
+<path d="M132 275l32-39 30 12 32-52 34 14" fill="none" stroke="#3978D5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="164" cy="236" r="6" fill="#3978D5"/><circle cx="226" cy="196" r="6" fill="#3978D5"/>
+<rect x="306" y="161" width="101" height="72" rx="12" fill="#DDF3E8"/>
+<circle cx="338" cy="195" r="17" fill="none" stroke="#4BAE82" stroke-width="9" stroke-dasharray="73 34" transform="rotate(-90 338 195)"/>
+<path d="M367 185h23M367 198h17M367 210h20" stroke="#73A98F" stroke-width="4" stroke-linecap="round"/>
+<rect x="420" y="161" width="94" height="72" rx="12" fill="#FCE8D5"/>
+<path d="M440 211v-23m20 23v-37m20 37v-17m20 17v-45" stroke="#D48846" stroke-width="10" stroke-linecap="round"/>
+<rect x="306" y="245" width="208" height="69" rx="12" fill="#EBE5FA"/>
+<path d="M330 291l28-18 27 6 30-20 30 12 44-20" fill="none" stroke="#7765B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 350h504" stroke="#A9C8EB" stroke-width="6" stroke-linecap="round"/>
+</svg>

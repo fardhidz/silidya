@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 410" role="img" aria-labelledby="title">
+<title id="title">Ilustrasi peta wilayah Jakarta Timur</title>
+<rect width="620" height="410" rx="28" fill="#DFEDFC"/>
+<circle cx="505" cy="83" r="52" fill="#FCE8D5"/>
+<path d="M0 340c105-38 213-43 321-5s210 27 299-19v94H0z" fill="#DDF3E8"/>
+<path d="M90 96l132 19 104-28 114 34 100-13v225l-109-14-102 27-112-27-127 21z" fill="#fff" stroke="#A9C8EB" stroke-width="5" stroke-linejoin="round"/>
+<path d="M222 115v204M326 87v259M440 121l-9 198" stroke="#B8D3EB" stroke-width="4"/>
+<path d="M92 195l126-10 108 19 110-13 104 12M90 264l130 9 105-23 109 20 105-16" stroke="#B8D3EB" stroke-width="4" fill="none"/>
+<path d="M123 129l99 13v62l-93 5z" fill="#DDF3E8"/><path d="M245 135l80-21v88l-80-15z" fill="#FCE8D5"/><path d="M348 112l72 22-3 60-69 9z" fill="#EBE5FA"/><path d="M457 140l58-7v64l-60-8z" fill="#FCE7F0"/>
+<path d="M133 226l86-13v50l-87-3z" fill="#EBE5FA"/><path d="M244 211l79 14v27l-79 15z" fill="#DDF3E8"/><path d="M350 225l65-11-2 50-64-13z" fill="#FCE8D5"/><path d="M458 213l56 7v28l-57 10z" fill="#DDF3E8"/>
+<path d="M265 175c0-27 43-27 43 0 0 19-21 42-21 42s-22-23-22-42z" fill="#3978D5"/><circle cx="287" cy="174" r="8" fill="#fff"/>
+<path d="M381 247c0-22 36-22 36 0 0 16-18 34-18 34s-18-18-18-34z" fill="#E28B42"/><circle cx="399" cy="246" r="7" fill="#fff"/>
+<path d="M163 181l72 39 75-43 64 57 91-53" fill="none" stroke="#3978D5" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 13"/>
+<g fill="#3978D5"><circle cx="70" cy="70" r="6"/><circle cx="92" cy="57" r="4"/><circle cx="553" cy="290" r="5"/></g>
+</svg>

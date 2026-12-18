@@ -7,7 +7,7 @@ export const ROUTES = [
   { id: "publikasi", label: "Publikasi", icon: "book" },
   { id: "topik", label: "Topik", icon: "layers" },
   { id: "berita", label: "Berita", icon: "news" },
-  { id: "konsultasi", label: "Tanya AI", icon: "chat" },
+  { id: "konsultasi", label: "Tanya AI", icon: "messageCircleQuestion" },
 ] as const;
 
 /** Menu utama navigasi bawah; halaman lain dibuka lewat Lainnya. */
@@ -15,7 +15,7 @@ export const BOTTOM_ROUTES = [
   { id: "beranda", label: "Beranda", icon: "home" },
   { id: "tabel", label: "Tabel", icon: "table" },
   { id: "peta", label: "Peta", icon: "map" },
-  { id: "konsultasi", label: "Tanya AI", icon: "chat" },
+  { id: "konsultasi", label: "Tanya AI", icon: "messageCircleQuestion" },
 ] as const;
 
 export type RouteId = (typeof ROUTES)[number]["id"];

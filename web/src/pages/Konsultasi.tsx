@@ -123,13 +123,13 @@ export default function Konsultasi() {
     <div className={`page page--konsultasi aiDesktop${turns.length ? " hasConversation" : ""}`}>
       <div className="aiDesktop__history" aria-live="polite">
         {!turns.length ? <div className="aiDesktop__welcome">
-          <span className="aiDesktop__welcomeIcon"><Icon name="chat" size={25} /></span>
+          <span className="aiDesktop__welcomeIcon"><Icon name="messageCircleQuestion" size={42} /></span>
           <h1>Apa yang ingin Anda ketahui?</h1>
           <p>Tanyakan seputar data dan statistik Jakarta Timur.</p>
         </div> : turns.map((turn) => <div className="aiDesktop__turn" key={turn.id}>
           <div className="aiDesktop__user"><span>Anda</span><p>{turn.question}</p></div>
           <div className="aiDesktop__reply">
-            <div className="aiDesktop__replyLabel"><span className="aiDesktop__avatar"><Icon name="chat" size={15} /></span><b>Si Lidya</b></div>
+            <div className="aiDesktop__replyLabel"><span className="aiDesktop__avatar"><Icon name="messageCircleQuestion" size={15} /></span><b>Si Lidya</b></div>
             {turn.ai.state === "loading" && <div className="aiDesktop__status"><span className="spinner" aria-hidden="true" /> Menyiapkan jawaban…</div>}
             {turn.ai.state === "ok" && <>
               <div className="aiDesktop__answer"><Markdown text={turn.ai.text} /></div>
